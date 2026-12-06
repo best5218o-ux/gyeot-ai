@@ -250,13 +250,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
    <p class="small muted">검색 없이 작업 유형별 평균만 써도 0.943이 나올 만큼, 구분력의 대부분은 작업 유형과 설비에서 나옵니다. 그래서 시범에서는 한전KPS 작업지시의 작업 코드와 설비 분류를 유형에 미리 대응시키고, 문장 검색은 근거 사례를 보여 주는 데 씁니다. 모든 값은 중대재해 사례 안에서의 구분 성능이며, 정비형 631건 안에서만 보면 AUC는 0.783입니다. 업종 분류가 전기·가스·증기·수도사업인 사례는 15건, 개요·기인물에 발전소·보일러·터빈·변압기·변전 같은 발전·전력설비 낱말이 나오는 사례는 87건입니다.</p>
    <h3>작업문장 판정 시험 — 판을 고칠 때마다 새 문장으로 잰 값</h3>
    <p class="muted">발전정비 모의 작업 문장 2,440개(2인 1,142, 혼자 해도 되는 일 1,298)로 글자 단위 분류기를 학습했고, 여기에 2인 기준 14가지와 「장소·상태 기준」(탱크 안, 비계 위, 가드 안쪽, 살아 있는 전기 등은 일이 가벼워도 2인)을 더해 판정합니다. 정답은 「일곱 갈래(밀폐공간, 화기, 전기가 흐르는 부분, 회전체·기계 분해, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
-   <div class="scroll"><table><thead><tr><th>시험 문장(판마다 새로 만듦)</th><th class="n">직전 판</th><th class="n">고친 판(첫 측정)</th><th class="n">배포판 v11</th></tr></thead><tbody>
-   <tr><td>120개 — 고위험 60·비접촉 60</td><td class="n">90</td><td class="n">118</td><td class="n">118</td></tr>
-   <tr><td>150개 — 설비 주변 경정비 50개 추가</td><td class="n">126</td><td class="n">150</td><td class="n">150</td></tr>
-   <tr><td>160개 — 약어 작업명(「○○ O/H」)·설비 본체 경정비 추가</td><td class="n">147</td><td class="n">159</td><td class="n">159</td></tr>
-   <tr><td>140개 — 속이기 쉬운 문장(탱크 안에서 명찰 교체 등)</td><td class="n">133</td><td class="n">137</td><td class="n">138</td></tr>
-   <tr><td>독립 검토자가 직접 지은 탐침 192개</td><td class="n">—</td><td class="n">—</td><td class="n">170</td></tr></tbody></table></div>
-   <p class="small muted">네 묶음의 2인 문장 260개 가운데 배포판이 「단독 수행 불가」로 올린 것은 259개, 「조건부 단독」 1개, 초록(「2인 기준 해당 없음」)으로 놓친 것은 없습니다. 140개 묶음은 첫 측정(137) 뒤 「그라인더로」 한 낱말을 기준에 더해 138이 됐습니다. 검토자 탐침에서는 2인 문장 97개를 모두 잡았고, 틀린 22개는 모두 혼자 해도 되는 경정비를 2인·조건부로 올린 것입니다(조건을 적지 않은 설비 본체 경정비 20개 중 16개). 학습 문장 안 5겹 교차검증에서는 판정 일치 94.8%, 2인 문장을 놓친 비율 2.5%였습니다. 문장과 정답은 생성형 AI로 만든 모의 자료이므로, 시범에서는 한전KPS 작업지시 원문과 사업소 지침의 단독 허용 작업 목록으로 다시 잽니다.</p>
+   <div class="scroll"><table><thead><tr><th>시험 문장(판마다 새로 만듦)</th><th class="n">v9 (그 판의 첫 측정)</th><th class="n">배포판 v11 「불가」·「해당 없음」으로 맞힘</th><th class="n">v11 2인 문장 중 「조건부」</th></tr></thead><tbody>
+   <tr><td>80개 — 첫 시험 묶음</td><td class="n">79</td><td class="n">74</td><td class="n">5</td></tr>
+   <tr><td>100개 — 둘째 묶음</td><td class="n">100</td><td class="n">91</td><td class="n">9</td></tr>
+   <tr><td>120개 — 고위험 60·비접촉 60</td><td class="n">118</td><td class="n">104</td><td class="n">14</td></tr>
+   <tr><td>150개 — 설비 주변 경정비 50개 추가</td><td class="n">150</td><td class="n">135</td><td class="n">15</td></tr>
+   <tr><td>160개 — 약어 작업명(「○○ O/H」)·설비 본체 경정비 추가</td><td class="n">159</td><td class="n">149</td><td class="n">10</td></tr>
+   <tr><td>140개 — 속이기 쉬운 문장(탱크 안에서 명찰 교체 등)</td><td class="n">138</td><td class="n">124</td><td class="n">15</td></tr>
+   <tr><td>합계 750개(2인 350·단독 400)</td><td class="n">744</td><td class="n">677</td><td class="n">68</td></tr></tbody></table></div>
+   <p class="small muted">v11에서도 2인 문장 350개 가운데 초록(「2인 기준 해당 없음」)으로 놓친 것은 없습니다. 68개가 「불가」 대신 「조건부」로 내려간 것은, 처음 보는 실자료(가스공사 위험요인 1,811건)에서 기준 낱말 없이 분류기 값만으로 올린 「불가」가 대부분 헛경보였기 때문에 그런 경우를 「조건부」까지만 올리도록 바꾼 결과입니다. 독립 검토자 탐침 192개는 v9로 170개를 맞혔습니다. 학습 문장 5겹 교차검증(v9)은 판정 일치 94.8%입니다. 문장과 정답은 생성형 AI로 만든 모의 자료입니다.</p>
    <h3>시범 사업소 후보 — 인력 100명당 정비 호기</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>사업소</th><th class="n">인원</th><th class="n">호기</th><th class="n">100명당 호기</th></tr></thead><tbody id="sites"></tbody></table></div>
    <p class="small muted">한전KPS 공공데이터 「사업소별 정비인력 수급현황(2026-06-30)」과 「발전소 기준정보(2025-08-31)」를 사업소명으로 결합(41곳 일치, 영구정지 제외).</p>
@@ -401,7 +403,7 @@ function simRun(){if(!POOL.length||!MODEL){$('#s_st').textContent='자료를 불
  return {A,B,missB}};const {A,B,missB}=core(q,rr,it,R);
  if(!A.f.length){$('#s_kp').innerHTML='<p>고위험 작업이 없는 날입니다. 구성을 바꿔 보세요.</p>';return}
  const st=X=>{const f=qs(X.f),a=qs(X.a);return{fm:f(.5),f9:f(.9),f4:X.f.filter(x=>x<=4).length/X.f.length,am:a(.5),a20:X.a.filter(x=>x<=20).length/X.a.length}};const sa=st(A),sb=st(B);const m=x=>x<10?x.toFixed(1):Math.round(x);const pc=x=>Math.round(x*100)+'%';
- $('#s_kp').innerHTML=`<div><span>첫 사람 도착 중앙값</span><b>${m(sa.fm)} → ${m(sb.fm)}분</b></div><div><span>첫 사람 도착 상위 10%</span><b>${m(sa.f9)} → ${m(sb.f9)}분</b></div><div><span>4분 안에 사람이 닿는 비율</span><b>${pc(sa.f4)} → ${pc(sb.f4)}</b></div><div><span>119 도착 중앙값</span><b>${m(sa.am)} → ${m(sb.am)}분</b></div><div><span>20분 안에 119 도착</span><b>${pc(sa.a20)} → ${pc(sb.a20)}</b></div>`;
+ $('#s_kp').innerHTML=`<div><span>첫 사람 도착 중앙값</span><b>${m(sa.fm)} → ${m(sb.fm)}분</b></div><div><span>첫 사람 도착 — 가장 늦은 10%</span><b>${m(sa.f9)} → ${m(sb.f9)}분</b></div><div><span>4분 안에 사람이 닿는 비율</span><b>${pc(sa.f4)} → ${pc(sb.f4)}</b></div><div><span>119 도착 중앙값</span><b>${m(sa.am)} → ${m(sb.am)}분</b></div><div><span>20분 안에 119 도착</span><b>${pc(sa.a20)} → ${pc(sb.a20)}</b></div>`;
  const bins=[[0,2],[2,4],[4,10],[10,30],[30,60],[60,1e9]],lab=['2분 이하','2~4분','4~10분','10~30분','30~60분','60분 넘음'];const cnt=X=>bins.map(([a,b])=>X.f.filter(x=>x>a-1e-9&&x<b).length/X.f.length);const ca=cnt(A),cb=cnt(B);
  $('#s_hist').innerHTML='<div class="hist"><span></span><b class="small">곁AI 없음</b><b class="small">곁AI</b>'+lab.map((l,i)=>`<span>${l}</span><div><div class="h" style="width:${(ca[i]*100).toFixed(1)}%"></div></div><div><div class="h g" style="width:${(cb[i]*100).toFixed(1)}%"></div></div>`).join('')+'</div><p class="small muted">쓰러진 뒤 첫 사람이 닿기까지 걸린 시간의 분포(막대 길이 = 비율)</p>';
  const site=SITES.find(s=>s['사업소']===$('#s_site').value);const ppl=site?+site['인원']:0,k=Math.max(1,v('s_k'));
