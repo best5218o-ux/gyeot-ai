@@ -52,7 +52,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </style>
 <header class="band top">
  <div class="wrap">
-  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v9 (2026-12-06)</p>
+  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v10 (2026-12-06)</p>
   <h1>곁AI — 정비작업자를 혼자 두지 않는 AI</h1>
   <p class="lede">작업지시 한 줄을 넣으면, 고용노동부가 공개한 중대재해 사례 6,032건(고위험요인 SIF 아카이브)에서 닮은 사례를 찾고, 작업문장 분류기와 2인 기준으로 「이 작업은 두 번째 사람이 있어야 하는가」를 판정합니다. 그 사람이 맡을 역할과 작업 전 확인 항목도 내놓습니다.</p>
   <div class="grid">
@@ -131,6 +131,67 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
  </div>
 </div></section>
 
+<style>
+.simg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.simf label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
+.simf input,.simf select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.simf .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.simf .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.simf .as{font-size:12px;color:var(--sub);margin:2px 0 0}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tbl td.bad{color:#e2483b;font-weight:700}.tbl td.mid{color:#b08900;font-weight:700}.tbl td.ok{color:#2f8f5b}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.kp b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kp span{font-size:13px;color:var(--sub)}
+.hist{display:grid;grid-template-columns:74px repeat(2,minmax(0,1fr));gap:4px 10px;align-items:center;font-size:13px;margin-top:6px}
+.hist .h{height:16px;border-radius:3px;background:#7d8b98}.hist .h.g{background:var(--red)}
+.daytb{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.daytb table{font-size:13px}.daytb td{padding:5px 7px}
+.tg{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.tg.r{background:#e2483b}.tg.y{background:#ffcc1a;color:#0d1b2a}.tg.g{background:#2f8f5b}
+.lane{position:relative;height:16px;background:light-dark(#e1e5dd,#1b3149);border-radius:4px;margin:3px 0}
+.lane i{position:absolute;top:2px;height:12px;border-radius:2px}
+</style>
+<section class="band" id="koensec"><div class="wrap">
+ <h2>발전사가 직접 정한 「두 번째 사람」 — 실제 자료로 판정기 대조</h2>
+ <p class="small">한국남동발전㈜ 「주요 기인물별 유해 위험요인 및 감소 대책」(공공데이터포털 15140227, 2024-12-24 등록·2026-09-30 수정, 이용허락 제한 없음) 63쪽 표의 위험요인 332건을 한 줄씩 옮겨 적고, 발전사가 감소 대책에 2인 1조·감시인·신호수·유도자를 적은 98건을 정답으로 삼아 판정기를 돌렸습니다. 처음(v9) 돌렸을 때는 98건 중 56건만 「불가」(조건부 13건)였고, 놓친 항목에서 중장비·차량 유도자(기준규칙 제172조·제200조)와 수상·잠수 기준이 빠져 있음을 찾아 v10에 넣었습니다. 아래 수치는 보완 후 값이라 이 자료로는 처음 보는 시험이 아닙니다. 기존 시험 문장 750건 결과는 바뀌지 않았습니다(744/750).</p>
+ <div class="kp" id="k_kp"></div>
+ <div class="r2"><div><label for="k_f">기인물 고르기</label><select id="k_f"><option value="">두 번째 사람을 처방한 항목 전체</option></select></div><div><label for="k_q">위험요인 낱말 찾기</label><input id="k_q" type="text" placeholder="예: 밀폐, 지게차, 용접"></div></div>
+ <table class="tbl" id="k_tb"><thead><tr><th>순번</th><th>기인물</th><th>위험요인(원문)</th><th>발전사 감소 대책 중 두 번째 사람</th><th>곁AI 판정</th></tr></thead><tbody></tbody></table>
+ <p class="small muted" id="k_note"></p>
+</div></section>
+<section class="band" id="simsec"><div class="wrap">
+ <h2>시뮬레이션: 사업소의 하루를 곁AI 없이·곁AI로 돌려 봅니다</h2>
+ <p class="muted">한전KPS 사업소 인원(공공데이터)으로 하루치 작업지시를 만들고, 위의 판정기를 작업마다 실제로 돌려 2인 배치·확인 간격을 정합니다. 그다음 고위험 작업에서 쓰러짐이 일어났다고 가정하고 수천 번 반복해, 사람이 처음 다가가기까지와 119가 도착하기까지 걸리는 시간을 「곁AI 없음」과 「곁AI」로 비교합니다. 근거가 있는 값은 출처를 달았고, 근거가 없는 값은 「가정」으로 표시해 직접 바꿀 수 있게 했습니다.</p>
+ <div class="simg">
+  <form class="simf" id="simf" autocomplete="off">
+   <label for="s_site">사업소(한전KPS 공공데이터 15151624 인원)</label><select id="s_site"></select>
+   <div class="r2"><div><label for="s_n">하루 작업지시 수</label><input id="s_n" type="number" min="5" max="400" value="40"><p class="as">가정 — 기본값 인원×0.5</p></div>
+   <div><label for="s_k">1인당 하루 작업 수</label><input id="s_k" type="number" min="1" max="6" value="2"><p class="as">가정</p></div></div>
+   <label>작업 구성(%) — 고위험 정비 · 손대는 경정비 · 서류·순찰</label>
+   <div class="r3"><input id="s_h" type="number" min="0" max="100" value="40"><input id="s_m" type="number" min="0" max="100" value="30"><input id="s_o" type="number" min="0" max="100" value="30"></div><p class="as">가정 — 작업 문장은 정답이 붙은 모의 문장 750개에서 뽑습니다</p>
+   <div class="r2"><div><label for="s_q">곁AI 없음: 고위험 작업을 혼자 하는 비율(%)</label><input id="s_q" type="number" min="0" max="100" value="30"><p class="as">가정 — 감독 결과는 10개 작업 밖의 단독 작업을 지적</p></div>
+   <div><label for="s_r">곁AI 없음: 혼자 쓰러졌을 때 발견까지(분, 정기 확인 간격)</label><input id="s_r" type="number" min="5" max="480" value="60"><p class="as">가정 — 2018년 태안 사례는 마지막 생존 확인 뒤 약 6시간 만에 발견</p></div></div>
+   <div class="r2"><div><label for="s_d">곁AI 없음: 발견 뒤 119 신고까지(분)</label><input id="s_d" type="number" min="0" max="120" value="5"><p class="as">가정 — 2018년 태안 사례는 내부 보고가 먼저여서 약 1시간</p></div>
+   <div><label for="s_e">119 신고 뒤 현장 도착(중앙값, 분)</label><input id="s_e" type="number" min="1" max="60" value="9"><p class="as">근거 — 구급활동일지 432,777건 신고→현장도착 중앙값 9분(한국응급구조학회지 2025)</p></div></div>
+   <div class="r2"><div><label for="s_l">발전소 안 위치 찾기·진입(분): 없음 / 곁AI</label><div class="r2"><input id="s_l0" type="number" min="0" max="60" value="5"><input id="s_l1" type="number" min="0" max="60" value="1"></div><p class="as">가정 — 곁AI는 위치·출입 동선을 신고 정보에 미리 담음</p></div>
+   <div><label for="s_ph">곁AI: 휴대폰 움직임 감지 사용률(%)</label><input id="s_ph" type="number" min="0" max="100" value="80"><p class="as">가정 — 방폭·반입 제한 구역은 0으로</p></div></div>
+   <div class="r2"><div><label for="s_mr">판정기 놓침률 %</label><input id="s_mr" type="number" min="0" max="100" value="11" title="실제 발전사 위험요인 98건 시험: v10 11%(규칙 보완 후) · v9 처음 시험 30%"></div><div><label for="s_mrn">놓침 근거</label><input id="s_mrn" type="text" value="남동발전 실문장 98건" readonly></div></div>
+   <div class="r2"><div><label for="s_it">반복 횟수</label><input id="s_it" type="number" min="200" max="20000" value="3000"></div><div><label for="s_sd">난수 씨앗</label><input id="s_sd" type="number" value="7"></div></div>
+   <p style="margin-top:12px"><button class="pri" type="submit">시뮬레이션 실행</button> <span id="s_st" class="small muted"></span></p>
+  </form>
+  <div aria-live="polite">
+   <h3 style="margin-top:0">결과 — 고위험 작업에서 쓰러짐이 일어났을 때</h3>
+   <div class="kp" id="s_kp"></div>
+   <div id="s_hist"></div>
+   <h3>가정을 바꿔도 결론이 같은가 — 민감도</h3>
+   <div class="scroll" id="s_sens"></div>
+   <h3>하루 인력</h3>
+   <div class="kp" id="s_staff"></div>
+   <h3>그날의 작업지시와 판정(앞 15건)</h3>
+   <div class="daytb"><table><thead><tr><th>작업지시</th><th>판정</th><th>정답</th></tr></thead><tbody id="s_day"></tbody></table></div>
+   <p class="small muted" id="s_note"></p>
+  </div>
+ </div>
+</div></section>
 <style>
 .tbmf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .tbmf label{font-size:14px;color:var(--sub);display:block}
@@ -211,12 +272,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C=[],IDX=null,NORM=null,SITES=[],TR={},MODEL=null;
-const CAT2RULE={'밀폐':'밀폐공간','가스':'가스·위험물','감전':'감전','회전협착':'회전·협착','정지잠금':'정지·잠금','잔압고온':'잔압·고온 유체','하강깔림':'하강·깔림','인양':'인양','추락':'추락','화기':'화기'};
+const CAT2RULE={'중장비':'중장비·차량','수상':'수상·잠수','밀폐':'밀폐공간','가스':'가스·위험물','감전':'감전','회전협착':'회전·협착','정지잠금':'정지·잠금','잔압고온':'잔압·고온 유체','하강깔림':'하강·깔림','인양':'인양','추락':'추락','화기':'화기'};
 const ABBR=[[/O\/H|오버홀/i,'분해정비'],[/M\/S/i,'메커니컬 씰'],[/\bPM\b/,'예방정비 점검'],[/SWGR/i,'배전반 차단기'],[/\bMCC\b/i,'전동기제어반'],[/\b[GVA]CB\b/i,'차단기'],[/\bGIS\b/i,'가스절연개폐장치 고압'],[/\bBFP\b/i,'급수펌프'],[/\bCWP\b/i,'순환수펌프'],[/\bCEP\b/i,'복수펌프'],[/\bID ?F(an)?\b/i,'유인송풍기'],[/\bFD ?F(an)?\b/i,'압입송풍기'],[/\bPA ?F(an)?\b/i,'1차공기송풍기'],[/\bMOV\b/i,'전동밸브'],[/\bGT\b/,'가스터빈'],[/\bHRSG\b/i,'배열회수보일러'],[/\bE(S)?P\b/,'전기집진기'],[/\bFGD\b/i,'탈황설비']];
 function expand(t){const add=[];for(const [re,w] of ABBR)if(re.test(t)&&!t.includes(w))add.push(w);return add.length?t+' '+add.join(' '):t}
 function highM(t){let mx=0;for(const m of t.matchAll(/(?:지상|높이|H ?=?|EL\.? ?\+?)\s*(\d+(?:\.\d+)?) ?m(?![a-zA-Z²³])|(\d+(?:\.\d+)?) ?m\s*(?:플랫폼|데크|높이|상부|고소|지점)/g))mx=Math.max(mx,parseFloat(m[1]||m[2]));return mx}
 const CONT='(탱크|맨홀|덕트|피트|사일로|전력구|공동구|흡수탑|드럼|집진기|호퍼|저장조|저류조|복수기|수실|워터박스|반응기|용기|챔버|연도|노)';
-const HARD=[['밀폐공간',new RegExp(CONT+'[^,.·]{0,8}?(내부|안쪽|안으로|안에서?|안 |속으로|속에서?)|입조|노 ?내|보일러 ?내부')],['추락',/(비계|사다리|지붕|철탑|달비계|고소작업대|고소작업차|연돌|굴뚝)[^,.·]{0,8}?(위|상부|올라|타고|꼭대기)/],['회전·협착',/가드 ?(안|내부|떼|열|해체|제거|밖에서 손)|덮개 ?(열고|떼고)|운전 ?중[^,.·]{0,14}(안쪽|내부|진입|손 ?넣|손을 넣)|손 ?넣어/],['화기',/용접(?!기|봉|사|부 ?검사)|용단|가스 ?절단|산소 ?절단|그라인딩|그라인더로|토치/],['감전',/활선|충전 ?중|살아 ?있는/],['하강·깔림',/(들어 ?올린|매단|매달린|인양 ?중인?)[^,.·]{0,12}(아래|밑|하부)/],['잔압·고온 유체',/(커버|플랜지|본넷|점검구|점검문|스트레이너)[^,.·]{0,4}(열어|열고|개방)|루트밸브 ?개방/]];
+const LOWE=/\b(PC|Server|Client|EWS|HMI|OWS|Versamax|Quick ?View|Atlas)\b|서버|클라이언트|컴퓨터|모니터|키보드|프린터|단말기|네트워크 ?스위치/i;
+const HARD=[['밀폐공간',new RegExp(CONT+'[^,.·]{0,8}?(내부|안쪽|안으로|안에서?|안 |속으로|속에서?)|입조|노 ?내|보일러 ?내부|밀폐 ?공간 ?(내|안|에서|으로|작업 ?중|진입|출입)')],['추락',/(비계|사다리|지붕|철탑|달비계|고소작업대|고소작업차|연돌|굴뚝)[^,.·]{0,8}?(위|상부|올라|타고|꼭대기|작업 ?중|에서 ?작업|탑승)/],['수상·잠수',/잠수 ?작업|수상 ?(작업|태양광)|수중 ?(작업|점검)/],['중장비·차량',/(지게차|굴삭기|굴착기|백호|로더|불도저|덤프 ?트럭|화물 ?트럭|탱크로리|집게차|펌프카|레미콘|중장비|운반 ?차량|항타기|크레인)[^.]{0,30}?(부딪|충돌|전도|넘어|협착|끼임)/],['추락',/고소작업(대|차)[^.]{0,30}?(떨어|추락)|상·?하차[^.]{0,12}떨어|타설[^.]{0,10}떨어/],['회전·협착',/가드 ?(안|내부|떼|열|해체|제거|밖에서 손)|덮개 ?(열고|떼고)|운전 ?중[^,.·]{0,14}(안쪽|내부|진입|손 ?넣|손을 넣)|손 ?넣어/],['화기',/용접(?!기|봉|사|부 ?검사)|용단|가스 ?절단|산소 ?절단|그라인딩|그라인더로|토치/],['감전',/활선|충전 ?중|살아 ?있는/],['하강·깔림',/(들어 ?올린|매단|매달린|인양 ?중인?)[^,.·]{0,12}(아래|밑|하부)/],['잔압·고온 유체',/(커버|플랜지|본넷|점검구|점검문|스트레이너)[^,.·]{0,4}(열어|열고|개방)|루트밸브 ?개방/]];
 const DOC=/도면|계획서|절차서|허가서|일지|전산|입력|등록|검토|작성|수강|강의|교육|교재|자료|보고서|견적|발주|재고|목록|대장|회의|인쇄|출력|제본|스캔|업로드|열람|조회|CCTV|SCADA|DCS ?(화면|트렌드)|사진 ?(정리|대지)|명단|일정|공정표|성적서|검사증|유효기간|ERP|CMMS|P&ID|CAD|수량|반납|보관함|편집|견학|안내/;
 const ENTRY=/진입|들어가|들어감|내려가|올라가|입조|손 ?넣/;
 function hardHits(hay,hm){const hs=HARD.filter(h=>h[1].test(hay)).map(h=>h[0]);if(hm>=2&&!hs.includes('추락'))hs.push('추락');if(!hs.length)return [];if(DOC.test(hay)&&!ENTRY.test(hay))return [];return hs}
@@ -240,9 +302,9 @@ function search(text,k=30){const g=grams(text),idf=build.idf,sc=new Float32Array
  const top=[];for(let i=0;i<sc.length;i++){const s=sc[i];if(top.length<k||s>top[top.length-1][1]){top.push([i,s]);top.sort((a,b)=>b[1]-a[1]);if(top.length>k)top.pop()}}return top}
 function gauge(p){const a=Math.PI*(1+p),r=58,cx=75,cy=88;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);const col=p>=.5?'#e2483b':p>=.3?'#ffcc1a':'#2f8f5b';
  $('#gauge').innerHTML=`<path d="M17 88 A58 58 0 0 1 133 88" fill="none" stroke="#24405c" stroke-width="14" stroke-linecap="round"/><path d="M17 88 A58 58 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round"/><text x="75" y="84" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">${Math.round(p*100)}</text><text x="75" y="106" text-anchor="middle" font-size="12" fill="#a9b6c2">2인 필요도</text>`}
-const ROLE_TBM={'비상정지·전원차단 확인':'두 번째 사람이 비상정지 스위치 앞에 서고, 전원 차단·잠금(LOTO) 표지를 직접 확인한 뒤 작업 시작','가동 통제(타인 가동 방지)':'기동장치 잠금과 「정비 중」 표지, 운전원에게 가동 금지 통보 — 감시자가 해제 전까지 열쇠 보관(기준규칙 제92조②)','방호장치 확인':'덮개·울·연동장치가 붙은 상태인지 두 사람이 함께 확인, 해제가 필요하면 대체 방호 후 진행','밀폐공간 감시·구조':'산소·유해가스 측정값 기록, 외부 감시인 상주와 출입 인원 점검(기준규칙 제619조·제621조), 구조 장비 비치','감전 구조':'정전·검전·접지 확인을 두 사람이 교차 확인, 절연 구조봉 비치','하강·낙하 방지 확인':'인양·들어올린 설비에 안전블록·지지대 설치를 감시자가 확인','말림·협착 시 비상정지(혼자 정지 불가)':'회전부 가까이에 비상정지 담당자 상주, 장갑·소매 말림 점검 후 가동'};
+const ROLE_TBM={'비상정지·전원차단 확인':'두 번째 사람이 비상정지 스위치 앞에 서고, 전원 차단·잠금(LOTO) 표지를 직접 확인한 뒤 작업 시작','가동 통제(타인 가동 방지)':'기동장치 잠금과 「정비 중」 표지, 운전원에게 가동 금지 통보 — 감시자가 해제 전까지 열쇠 보관(기준규칙 제92조②)','방호장치 확인':'덮개·울·연동장치가 붙은 상태인지 두 사람이 함께 확인, 해제가 필요하면 대체 방호 후 진행','밀폐공간 감시·구조':'산소·유해가스 측정값 기록, 외부 감시인 상주와 출입 인원 점검(기준규칙 제621조·제623조), 구조 장비 비치','감전 구조':'정전·검전·접지 확인을 두 사람이 교차 확인, 절연 구조봉 비치','하강·낙하 방지 확인':'인양·들어올린 설비에 안전블록·지지대 설치를 감시자가 확인','말림·협착 시 비상정지(혼자 정지 불가)':'회전부 가까이에 비상정지 담당자 상주, 장갑·소매 말림 점검 후 가동'};
 const RULES=[
- ['밀폐공간',/밀폐|맨홀|내부(에|로)? ?.{0,10}(진입|들어)|안으로 들어|노내|수실|흡수탑|탱크 내부|덕트 내부|배관 내부|내부 ?도장|피트|저장조|저류조|산소결핍|전력구|공동구|집진기 내부|사일로/,.8,'법정 감시인','밀폐공간 감시인 — 외부에서 상시 감시, 출입 인원 점검(기준규칙 제619조·제621조)','밀폐공간 질식·중독'],
+ ['밀폐공간',/밀폐|맨홀|내부(에|로)? ?.{0,10}(진입|들어)|안으로 들어|노내|수실|흡수탑|탱크 내부|덕트 내부|배관 내부|내부 ?도장|피트|저장조|저류조|산소결핍|전력구|공동구|집진기 내부|사일로/,.8,'법정 감시인','밀폐공간 감시인 — 외부에서 상시 감시, 출입 인원 점검(기준규칙 제621조·제623조)','밀폐공간 질식·중독'],
  ['가스·위험물',/수소|가스 ?치환|가스 ?방출|퍼지|황화수소|독성가스|폭발 ?위험|인화성/,.6,'제안','가스 농도 감시와 구조 대기 — 측정값 기록, 환기 확인','가스 누출·질식·폭발'],
  ['감전',/kV|충전부|활선|차단기|단자함|배전반|변압기|절연저항|수배전/,.5,'제안','정전·검전·접지 교차확인과 감전 구조 대기','감전'],
  ['회전·협착',/(범용|CNC|공작|가공|연마|절삭).{0,12}선반|선반.{0,12}(가공|연마|절삭|작업)|회전하는|회전체|회전부|컨베이어|풀리|롤러|혼합기|교반기|분쇄기|파쇄기|드릴링|밀링|연삭기|스크류|구동부|커플링|터닝기어|호퍼.{0,8}(막힘|뚫)|슈트.{0,8}막힘/,.5,'감독 요구','회전·협착 설비 비상정지 담당 — 비상정지 위치에서 대기','회전·협착 설비 말림·끼임'],
@@ -251,6 +313,8 @@ const RULES=[
  ['하강·깔림',/잭으로|들어 ?올린|받쳐 ?놓은|케이싱 ?밑|하부로 들어|밑으로 들어|아래로 들어/,.5,'제안','들어올린 설비의 안전블록·지지대 교차확인과 구조 대기','들어올린 설비 하강·깔림'],
  ['인양',/크레인|인양|호이스트|줄걸이|체인블록|중량물/,.5,'법정 신호','신호수·유도자 — 인양 경로 통제와 신호','인양물 낙하·충돌'],
  ['추락',/고소|비계|사다리|지붕|철탑|달비계|작업발판|꼭대기|옥상 ?난간|상부 ?데크/,.5,'제안','추락 시 구조 요청과 사다리·발판 지지, 안전대 체결 교차확인','추락'],
+ ['중장비·차량',/지게차|굴삭기|굴착기|백호|로더|불도저|덤프 ?트럭|탱크로리|집게차|펌프카|레미콘|고소작업차|중장비|운반 ?차량|항타기|카고 ?크레인|진공차|압롤차/,.5,'법정 유도자','유도자 — 운행·작업 경로 통제와 신호(기준규칙 제172조·제200조, 고용노동부 해석 2020)','중장비·차량 부딪힘·전도'],
+ ['수상·잠수',/잠수|수중|수상 ?(작업|태양광|구조물|부유체)|물에 빠|익사|저수지|취수구 ?내/,.5,'제안','감시인과 구명 장비 — 물에 빠졌을 때 구조','수상 추락·익사'],
  ['화기',/용접|용단|가스절단|화기 ?작업|그라인더.{0,8}절단|절단.{0,8}그라인더|불티/,.5,'법정 화재감시자','화재감시자 — 가연물 인근 등 제241조의2 해당 여부 확인 후 배치','용접·용단 불티 화재'],
 ];
 function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.trim();
@@ -261,11 +325,12 @@ function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.t
  const hay=expand((ov+' '+qv).trim());const [pc,pcat]=clf(qv||ov);const hm=highM(hay);const hits=RULES.filter(r=>r[1].test(hay)||(r[0]==='추락'&&hm>=2));let fired=[],note='',p;
  if(pc===null){fired=hits;p=Math.max(p0,fired.reduce((m,r)=>Math.max(m,r[2]),0))}
  else{p=pc;
-  const gate=hits.some(r=>['밀폐공간','화기','인양'].includes(r[0]))?.2:.3;
+  const gate=hits.some(r=>['밀폐공간','화기','인양','중장비·차량'].includes(r[0]))?.2:.3;
   if(hits.length&&pc>=gate){fired=hits;p=Math.max(pc,hits.reduce((m,r)=>Math.max(m,r[2]),0))}
   else if(hits.length){note='기준 낱말('+hits.map(r=>r[0]).join(', ')+')은 있으나 기준에 해당하지 않는 작업으로 분류'}
   else if(pc>=.5){const r=RULES.find(r=>r[0]===CAT2RULE[pcat]);if(r){fired=[r.slice()];fired[0][3]='분류기 추정 — 확인 필요'}}
   const hh=hardHits(hay,hm);if(hh.length){const fl=hh.includes('밀폐공간')?.8:.5;if(p<fl){p=fl;note=''}const add=RULES.filter(r=>hh.includes(r[0])&&!fired.some(f=>f[0]===r[0]));fired=fired.filter(f=>f[3]!=='분류기 추정 — 확인 필요'||!add.length).concat(add)}
+  if(!hits.length&&!hh.length&&p>=.5&&LOWE.test(hay)&&!/고압|특고압|수전|변압기|배전반|MCC|차단기|활선/.test(hay)){p=.45;note='전산·제어 기기(저에너지) 작업 — 분류기만으로는 「단독 수행 불가」로 올리지 않음. 전원반·고압 작업이면 그 말을 적으면 다시 판정'}
   if(sit!=='auto'&&tr>=.5)p=Math.max(p,tr)}
  gauge(p);
  $('#vsub').textContent=(pc===null?'':'문장 분류기 '+Math.round(pc*100)+' · ')+'닮은 사례의 교차확인 유형 비율 '+Math.round(p0*100)+(fired.length?' · 적용 기준: '+fired.map(r=>r[0]+'('+r[3]+')').join(', '):'')+(note?' · '+note:'')+(sit!=='auto'&&typ?' · 작업 유형 선택: '+typ+(tr?' ('+Math.round(tr*100)+'%)':''):'');
@@ -307,13 +372,62 @@ function tchk(){const m=s=>{const [h,mi]=($(s).value||'0:0').split(':');return h
  if($('#t6').value==='0')f.push('감독의 현장 확인 사진이 없습니다 — 서명만 있고 현장 확인 근거가 없습니다.');
  $('#flags').innerHTML=f.length?f.map(t=>`<li>${esc(t)}</li>`).join(''):'<li class="okk">형식화 신호 없음</li>'}
 document.querySelectorAll('#tf input,#tf select').forEach(e=>e.addEventListener('input',tchk));tchk();
+/* 시뮬레이션 */
+let POOL=[];
+function judge(q){const hay=expand(q);const [pc,pcat]=clf(q);const hm=highM(hay);const hits=RULES.filter(r=>r[1].test(hay)||(r[0]==='추락'&&hm>=2));let p=pc??0;
+ const gate=hits.some(r=>['밀폐공간','화기','인양','중장비·차량'].includes(r[0]))?.2:.3;if(hits.length&&p>=gate)p=Math.max(p,hits.reduce((m,r)=>Math.max(m,r[2]),0));
+ const hh=hardHits(hay,hm);if(hh.length)p=Math.max(p,hh.includes('밀폐공간')?.8:.5);if(!hits.length&&!hh.length&&p>=.5&&LOWE.test(hay)&&!/고압|특고압|수전|변압기|배전반|MCC|차단기|활선/.test(hay))p=.45;return p}
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function lognorm(R,med,sig){const u=Math.max(1e-9,R()),v=R();return med*Math.exp(sig*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v))}
+const qs=a=>{const s=a.slice().sort((x,y)=>x-y);return p=>s[Math.min(s.length-1,Math.floor(p*s.length))]};
+function simRun(){if(!POOL.length||!MODEL){$('#s_st').textContent='자료를 불러오는 중입니다';return}
+ const v=id=>+$('#'+id).value;const R=rng(v('s_sd'));const N=Math.max(5,v('s_n'));let w=[v('s_h'),v('s_m'),v('s_o')].map(x=>Math.max(0,x));const ws=w.reduce((a,b)=>a+b,0)||1;w=w.map(x=>x/ws);
+ const by={h:POOL.filter(x=>x[1]==='h'),m:POOL.filter(x=>x[1]==='m'),o:POOL.filter(x=>x[1]==='o')};
+ const day=[];for(let i=0;i<N;i++){const u=R();const k=u<w[0]?'h':u<w[0]+w[1]?'m':'o';const it=by[k][Math.floor(R()*by[k].length)];const p=judge(it[0]);day.push({q:it[0],k,p,t:p>=.5?2:p>=.3?1:0})}
+ const H=day.filter(d=>d.k==='h');const q=v('s_q')/100,rr=v('s_r'),dl=v('s_d'),em=v('s_e'),l0=v('s_l0'),l1=v('s_l1'),ph=v('s_ph')/100,mr=v('s_mr')/100,it=Math.min(20000,Math.max(200,v('s_it')));
+ const core=(q,rr,it,R)=>{const A={f:[],a:[]},B={f:[],a:[]};let missB=0;
+ for(let n=0;n<it;n++){const j=H.length?H[Math.floor(R()*H.length)]:null;if(!j)break;const amb=lognorm(R,em,.5);
+  // 곁AI 없음
+  if(R()<q){const det=R()*rr;A.f.push(det+1+R()*3);A.a.push(det+dl+amb+l0)}else{const det=.5+R();A.f.push(det);A.a.push(det+1+amb+l0)}
+  // 곁AI
+  const jt=(j.t===2&&R()<mr)?0:j.t;if(jt===2){const det=.5+R();B.f.push(det);B.a.push(det+1+amb+l1)}else{if(jt===0)missB++;const iv=jt===1?5:15;let det=R()*iv;if(R()<ph)det=Math.min(det,1);B.f.push(det+1+R()*3);B.a.push(det+3+amb+l1)}}
+ return {A,B,missB}};const {A,B,missB}=core(q,rr,it,R);
+ if(!A.f.length){$('#s_kp').innerHTML='<p>고위험 작업이 없는 날입니다. 구성을 바꿔 보세요.</p>';return}
+ const st=X=>{const f=qs(X.f),a=qs(X.a);return{fm:f(.5),f9:f(.9),f4:X.f.filter(x=>x<=4).length/X.f.length,am:a(.5),a20:X.a.filter(x=>x<=20).length/X.a.length}};const sa=st(A),sb=st(B);const m=x=>x<10?x.toFixed(1):Math.round(x);const pc=x=>Math.round(x*100)+'%';
+ $('#s_kp').innerHTML=`<div><span>첫 사람 도착 중앙값</span><b>${m(sa.fm)} → ${m(sb.fm)}분</b></div><div><span>첫 사람 도착 상위 10%</span><b>${m(sa.f9)} → ${m(sb.f9)}분</b></div><div><span>4분 안에 사람이 닿는 비율</span><b>${pc(sa.f4)} → ${pc(sb.f4)}</b></div><div><span>119 도착 중앙값</span><b>${m(sa.am)} → ${m(sb.am)}분</b></div><div><span>20분 안에 119 도착</span><b>${pc(sa.a20)} → ${pc(sb.a20)}</b></div>`;
+ const bins=[[0,2],[2,4],[4,10],[10,30],[30,60],[60,1e9]],lab=['2분 이하','2~4분','4~10분','10~30분','30~60분','60분 넘음'];const cnt=X=>bins.map(([a,b])=>X.f.filter(x=>x>a-1e-9&&x<b).length/X.f.length);const ca=cnt(A),cb=cnt(B);
+ $('#s_hist').innerHTML='<div class="hist"><span></span><b class="small">곁AI 없음</b><b class="small">곁AI</b>'+lab.map((l,i)=>`<span>${l}</span><div><div class="h" style="width:${(ca[i]*100).toFixed(1)}%"></div></div><div><div class="h g" style="width:${(cb[i]*100).toFixed(1)}%"></div></div>`).join('')+'</div><p class="small muted">쓰러진 뒤 첫 사람이 닿기까지 걸린 시간의 분포(막대 길이 = 비율)</p>';
+ const site=SITES.find(s=>s['사업소']===$('#s_site').value);const ppl=site?+site['인원']:0,k=Math.max(1,v('s_k'));
+ const nh=H.length,n2=day.filter(d=>d.t===2).length,n1=day.filter(d=>d.t===1).length,n0=day.filter(d=>d.t===0).length;const slotsA=N+Math.round(nh*(1-q)),slotsB=N+n2;const extra=Math.max(0,Math.ceil((slotsB-slotsA)/k));
+ $('#s_staff').innerHTML=`<div><span>판정: 단독 수행 불가</span><b>${n2}건</b></div><div><span>조건부 단독</span><b>${n1}건</b></div><div><span>2인 기준 해당 없음</span><b>${n0}건</b></div><div><span>추가로 필요한 인원(하루)</span><b>${extra}명</b></div><div><span>사업소 인원 대비</span><b>${ppl?((extra/ppl)*100).toFixed(1)+'%':'—'}</b></div>`;
+ const T=['<span class="tg g">해당 없음</span>','<span class="tg y">조건부</span>','<span class="tg r">불가</span>'],K={h:'고위험',m:'경정비',o:'서류·순찰'};
+ $('#s_day').innerHTML=day.slice(0,15).map(d=>`<tr><td>${esc(d.q)}</td><td>${T[d.t]} ${Math.round(d.p*100)}</td><td>${K[d.k]}</td></tr>`).join('');
+ const wrong=day.filter(d=>(d.k==='h')!==(d.t===2)).length;
+ $('#s_note').textContent=`이날 ${N}건 중 판정과 정답이 다른 작업 ${wrong}건. 곁AI 쪽 결과에는 판정기가 고위험을 놓친 경우(혼자 15분 확인으로 처리 — 입력한 놓침률 ${Math.round(mr*100)}% 포함)가 ${Math.round(missB/Math.max(1,A.f.length)*100)}% 섞여 있습니다. 첫 사람 도착은 짝이 있으면 0.5~1.5분, 혼자면 이상을 알아챈 뒤 동료 호출·이동 1~4분으로 계산했습니다(가정). 이 값은 사고 빈도가 아니라 「사고가 났을 때의 시간」입니다.`;
+ const f4=X=>X.f.filter(x=>x<=4).length/X.f.length;const QS=[10,30,50,70,90],RS=[15,60,240];
+ let tb='<table><thead><tr><th>혼자 하는 비율 ↓ · 발견 간격 →</th>'+RS.map(r=>`<th class="n">${r}분</th>`).join('')+'</tr></thead><tbody>';
+ for(const qq of QS){tb+=`<tr><td>${qq}%</td>`+RS.map(r=>{const o=core(qq/100,r,800,rng(v('s_sd')+qq+r));return `<td class="n">${pc(f4(o.A))} → ${pc(f4(o.B))}</td>`}).join('')+'</tr>'}
+ $('#s_sens').innerHTML=tb+'</tbody></table><p class="small muted">「곁AI 없음」 쪽의 두 가정(혼자 하는 비율, 발견 간격)을 바꿔 가며 4분 안에 사람이 닿는 비율을 다시 계산했습니다(각 800회). 곁AI 쪽 값은 이 두 가정과 무관합니다.</p>';
+ $('#s_st').textContent=`${it.toLocaleString()}회 반복 완료`}
+$('#simf').onsubmit=e=>{e.preventDefault();simRun()};
+$('#s_site').onchange=()=>{const s=SITES.find(x=>x['사업소']===$('#s_site').value);if(s)$('#s_n').value=Math.max(5,Math.round(+s['인원']*.5))};
+let KOEN=[];const KT=['해당 없음','조건부','불가'];
+function koenDraw(){const f=$('#k_f').value,q=$('#k_q').value.trim();let L=KOEN.filter(k=>f?k[1]===f:k[3]);if(q)L=L.filter(k=>k[2].includes(q)||k[1].includes(q));
+ $('#k_tb tbody').innerHTML=L.slice(0,80).map(k=>'<tr><td>'+k[0]+'</td><td>'+esc(k[1])+'</td><td>'+esc(k[2])+'</td><td>'+esc(k[3]||'—')+'</td><td class="'+(k[4]===2?'bad':k[4]===1?'mid':'ok')+'">'+KT[k[4]]+'</td></tr>').join('')||'<tr><td colspan="5">해당 항목 없음</td></tr>';
+ $('#k_note').textContent=L.length+'건'+(L.length>80?' 중 80건 표시':'')}
+fetch('koen.json').then(r=>r.json()).then(d=>{KOEN=d;const P=d.filter(k=>k[3]);const hit=P.filter(k=>k[4]===2).length,mid=P.filter(k=>k[4]===1).length;
+ const N=d.filter(k=>!k[3]),nh=N.filter(k=>k[4]>0).length;
+ $('#k_kp').innerHTML='<div><b>'+P.length+'건</b><span>발전사가 두 번째 사람을 적은 위험요인 / 전체 '+d.length+'건</span></div><div><b>'+hit+'건 ('+Math.round(hit/P.length*100)+'%)</b><span>곁AI도 「단독 수행 불가」</span></div><div><b>'+(P.length-hit-mid)+'건</b><span>곁AI가 놓친 항목(아래 표에서 확인)</span></div><div><b>'+nh+'/'+N.length+'건</b><span>발전사가 두 번째 사람을 적지 않았지만 곁AI가 2인 이상으로 본 항목 — 더 보수적</span></div>';
+ [...new Set(d.map(k=>k[1]))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('#k_f').appendChild(o)});koenDraw()}).catch(()=>{$('#k_note').textContent='koen.json을 불러오지 못했습니다'});
+$('#k_f').onchange=koenDraw;$('#k_q').oninput=koenDraw;
+fetch('sim_pool.json').then(r=>r.json()).then(p=>{POOL=p}).catch(()=>{});
 /* 근거 막대 */
 const B=(l,v,cls,tot)=>`<div class="bar"><span>${esc(l)}</span><span class="t"><i class="${cls}" style="width:${(v/tot*100).toFixed(1)}%"></i></span><span class="v">${v}</span></div>`;
 $('#bars1').innerHTML=`<div class="bar"><span>정비형 작업 631건</span><span class="t"><i style="width:69.9%"></i></span><span class="v">69.9%</span></div><div class="bar"><span>그 밖의 작업 1,942건</span><span class="t"><i class="n" style="width:8.5%"></i></span><span class="v">8.5%</span></div>`;
 const R=[['정지·전원차단 교차확인',273],['타인 가동 통제',65],['방호장치 확인',57],['하강·낙하 방지 확인',28],['말림·협착 비상정지',11],['밀폐공간 감시',5],['충전부 교차확인',2],['해당 없음',190]];
 $('#bars2').innerHTML=R.map(r=>B(r[0],r[1],r[0]==='해당 없음'?'n':'y',273)).join('');
 /* 자료 */
-fetch('sites.json').then(r=>r.json()).then(s=>{SITES=s;$('#site').innerHTML='<option value="">사업소 선택</option>'+s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');
+fetch('sites.json').then(r=>r.json()).then(s=>{SITES=s;$('#site').innerHTML='<option value="">사업소 선택</option>'+s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');$('#s_site').innerHTML=s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');$('#s_site').value='태안사업처';if(!$('#s_site').value)$('#s_site').selectedIndex=0;$('#s_site').onchange();
  $('#sites').innerHTML=s.slice(0,10).map(x=>`<tr><td>${esc(x['사업소'])}</td><td class="n">${esc(x['인원'])}</td><td class="n">${esc(x['호기'])}</td><td class="n">${esc(x['호기per100'])}</td></tr>`).join('')}).catch(()=>{});
 fetch('cases.json').then(async r=>{const tot=4536124;const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#status').textContent='사례 자료 '+Math.min(99,Math.round(got/tot*100))+'% 받는 중…'}
  const blob=new Blob(ch);return JSON.parse(await blob.text())}).then(j=>{C=j.cases;const sits=[...new Set(C.filter(c=>c[0]==='제').map(c=>c[1]))].sort();$('#sit').innerHTML='<option value="auto">자동(문장에서 추정)</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');$('#sit').value='auto';
