@@ -3,6 +3,7 @@
 인증키는 환경변수 DATA_GO_KR_KEY(GitHub Secrets)에서만 읽고, 파일에는 쓰지 않는다."""
 import os, json, math, datetime as dt, urllib.request, urllib.parse, sys
 KEY = os.environ.get('DATA_GO_KR_KEY', '').strip()
+if '%' in KEY: KEY = urllib.parse.unquote(KEY)  # 포털이 Encoding 키만 보여 줄 때: 한 번 풀어서 다시 인코딩(이중 인코딩 방지)
 URL = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst'
 KST = dt.timezone(dt.timedelta(hours=9))
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
