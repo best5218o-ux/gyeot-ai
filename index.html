@@ -247,8 +247,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
    <tr><td>시간 분할(2021년까지 학습 → 2022~23년 1,370건)</td><td class="n">0.968</td><td class="n">78.0%</td></tr></tbody></table></div>
    <p class="small muted">검색 없이 작업 유형별 평균만 써도 0.943이 나올 만큼, 구분력의 대부분은 작업 유형과 설비에서 나옵니다. 그래서 시범에서는 한전KPS 작업지시의 작업 코드와 설비 분류를 유형에 미리 대응시키고, 문장 검색은 근거 사례를 보여 주는 데 씁니다. 모든 값은 중대재해 사례 안에서의 구분 성능이며, 정비형 631건 안에서만 보면 AUC는 0.783입니다. 업종 분류가 전기·가스·증기·수도사업인 사례는 15건, 개요·기인물에 발전소·보일러·터빈·변압기·변전 같은 발전·전력설비 낱말이 나오는 사례는 87건입니다.</p>
    <h3>작업문장 판정 시험 — 판을 고칠 때마다 새 문장으로 잰 값</h3>
-   <p class="muted">발전정비 모의 작업 문장 2,440개(2인 1,142, 혼자 해도 되는 일 1,298)로 글자 단위 분류기를 학습했고, 여기에 2인 기준 10가지와 「장소·상태 기준」(탱크 안, 비계 위, 가드 안쪽, 살아 있는 전기 등은 일이 가벼워도 2인)을 더해 판정합니다. 정답은 「일곱 갈래(밀폐공간, 화기, 전기가 흐르는 부분, 회전체·기계 분해, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
-   <div class="scroll"><table><thead><tr><th>시험 문장(판마다 새로 만듦)</th><th class="n">직전 판</th><th class="n">고친 판(첫 측정)</th><th class="n">배포판 v9</th></tr></thead><tbody>
+   <p class="muted">발전정비 모의 작업 문장 2,440개(2인 1,142, 혼자 해도 되는 일 1,298)로 글자 단위 분류기를 학습했고, 여기에 2인 기준 12가지와 「장소·상태 기준」(탱크 안, 비계 위, 가드 안쪽, 살아 있는 전기 등은 일이 가벼워도 2인)을 더해 판정합니다. 정답은 「일곱 갈래(밀폐공간, 화기, 전기가 흐르는 부분, 회전체·기계 분해, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
+   <div class="scroll"><table><thead><tr><th>시험 문장(판마다 새로 만듦)</th><th class="n">직전 판</th><th class="n">고친 판(첫 측정)</th><th class="n">배포판 v10</th></tr></thead><tbody>
    <tr><td>120개 — 고위험 60·비접촉 60</td><td class="n">90</td><td class="n">118</td><td class="n">118</td></tr>
    <tr><td>150개 — 설비 주변 경정비 50개 추가</td><td class="n">126</td><td class="n">150</td><td class="n">150</td></tr>
    <tr><td>160개 — 약어 작업명(「○○ O/H」)·설비 본체 경정비 추가</td><td class="n">147</td><td class="n">159</td><td class="n">159</td></tr>
@@ -338,7 +338,7 @@ function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.t
  const vt=$('#vtag');vt.textContent=tag;vt.style.background=bg;vt.style.color=fg;$('#vline').textContent=line;
  const roles=Object.entries(rc).sort((a,b)=>b[1]-a[1]);
  const roleTxt=fired.length?fired.map(r=>r[4].split(' — ')[0]).slice(0,2).join(' · '):(roles[0]?roles[0][0]:'');
- $('#role').innerHTML=p<.3?'2인 기준 10종에 해당하지 않는 작업으로 분류했습니다. 관리감독자가 2인으로 올릴 수 있습니다.':roleTxt?'두 번째 사람의 역할: <b>'+esc(roleTxt)+'</b>'+(fired.length&&roles[0]&&p0>=.3?' · 사례 기준 '+esc(roles[0][0]):''):'닮은 사례에서 두 번째 사람의 역할이 뚜렷하지 않습니다.';
+ $('#role').innerHTML=p<.3?'2인 기준 12가지에 해당하지 않는 작업으로 분류했습니다. 관리감독자가 2인으로 올릴 수 있습니다.':roleTxt?'두 번째 사람의 역할: <b>'+esc(roleTxt)+'</b>'+(fired.length&&roles[0]&&p0>=.3?' · 사례 기준 '+esc(roles[0][0]):''):'닮은 사례에서 두 번째 사람의 역할이 뚜렷하지 않습니다.';
  const lk=$('#lock');if(p>=.5&&ppl<2){lk.style.display='block';lk.innerHTML='<b>작업지시서 발행 잠금</b> — TBM 참석 '+ppl+'명. 「단독 수행 불가」 판정 작업은 짝 작업자가 TBM에 서명해야 작업지시서가 열립니다. 해제는 작업 책임자와 안전관리자가 사유를 기록해야 합니다.'}else lk.style.display='none';
  const items=fired.map(r=>r[4]).concat(p0>=.3?roles.slice(0,2).map(r=>ROLE_TBM[r[0]]).filter(Boolean):[]);
  const fx=[];for(const [i] of top.slice(0,6)){for(const l of String(C[i][5]).split(/\n|▶/)){const t=l.trim();if(t.length>8&&!fx.includes(t))fx.push(t)}}
