@@ -68,6 +68,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
      <div><label for="ppl">TBM 참석 인원</label><input id="ppl" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
      <div><label for="site">사업소(한전KPS 공공데이터)</label><select id="site"></select></div>
     </div>
+    <p class="small" id="wx" style="margin:4px 0 0"></p>
     <label for="allow">사업소 단독 허용 작업(지침, 쉼표로 구분 — 법정·장소 기준은 내리지 않음)</label>
     <input id="allow" placeholder="예: 명찰 교체, 계측 기록 순회, 필터 교체, 보온 겉면 청소">
     <p style="margin:14px 0 0"><button class="pri" type="submit">판정하기</button> <span id="status">사례 자료를 불러오는 중…</span></p>
@@ -353,7 +354,9 @@ function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.t
  const fx=[];for(const [i] of top.slice(0,6)){for(const l of String(C[i][5]).split(/\n|▶/)){const t=l.trim();if(t.length>8&&!fx.includes(t))fx.push(t)}}
  $('#tbm').innerHTML=(p<.3&&!fired.length?[]:items.slice(0,3)).concat(fx.slice(0,3)).map(t=>`<li>${esc(t)}</li>`).join('')||'<li>닮은 사례 대책 없음</li>';
  $('#cases').innerHTML=top.slice(0,6).map(([i,s])=>{const c=C[i];return `<article class="case"><span class="sim">유사도 ${(s*100).toFixed(0)}</span><div class="meta">${esc(c[0]==='제'?'제조업 등':'건설업')} · ${esc(c[8])} · ${esc(c[1])} · 기인물 ${esc(c[2])}</div>${c[7]?'<span class="flag">교차확인 유형 · '+esc(c[6])+'</span>':''}<p style="margin:8px 0 0">${esc(c[3])}</p><div class="fx"><b>유발요인</b> ${esc(c[4])}\n<b>감소대책</b> ${esc(c[5])}</div></article>`}).join('');
- mon.interval=p>=.3?5:15;$('#intv').textContent=p>=.5?'「단독 수행 불가」 — 짝 작업자가 곁에서 확인합니다. 짝이 자리를 비우는 동안에만 5분 간격 확인':p>=.3?'조건부 단독 — 5분 간격 확인':'2인 기준 해당 없음 — 15분 간격 확인';
+ mon.interval=p>=.3?5:15;
+ {const w=WX&&WX.sites&&WX.sites[$('#site').value];const al=(w&&w.alerts)||[];
+  if(al.length){mon.interval=p>=.3?3:5;const add=al.map(a=>a[0]+' — '+a[2]);$('#tbm').innerHTML+=add.map(t=>`<li><b>${esc(t)}</b></li>`).join('');$('#vsub').textContent+=' · 오늘 기상 기준: '+al.map(a=>a[0]).join('·')+' → 확인 간격 '+mon.interval+'분'}}$('#intv').textContent=(p>=.5?'「단독 수행 불가」 — 짝 작업자가 곁에서 확인합니다. 짝이 자리를 비우는 동안에만 ':p>=.3?'조건부 단독 — ':'2인 기준 해당 없음 — ')+mon.interval+'분 간격 확인';
  mon.ctx={task:qv,obj:ov,risk:fired[0]?fired[0][5]:(p0>=.3&&roles[0]?roles[0][0]:''),p,ppl,site:$('#site').value}}
 $('#f').onsubmit=e=>{e.preventDefault();run()};
 /* 감시 시연 */
@@ -429,6 +432,10 @@ fetch('koen.json').then(r=>r.json()).then(d=>{KOEN=d;const P=d.filter(k=>k[3]);c
  $('#k_kp').innerHTML='<div><b>'+P.length+'건</b><span>발전사가 두 번째 사람을 적은 위험요인 / 전체 '+d.length+'건</span></div><div><b>'+hit+'건 ('+Math.round(hit/P.length*100)+'%)</b><span>곁AI도 「단독 수행 불가」</span></div><div><b>'+(P.length-hit-mid)+'건</b><span>곁AI가 놓친 항목(아래 표에서 확인)</span></div><div><b>'+nh+'/'+N.length+'건</b><span>발전사가 두 번째 사람을 적지 않았지만 곁AI가 2인 이상으로 본 항목 — 더 보수적</span></div>';
  [...new Set(d.map(k=>k[1]))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('#k_f').appendChild(o)});koenDraw()}).catch(()=>{$('#k_note').textContent='koen.json을 불러오지 못했습니다'});
 $('#k_f').onchange=koenDraw;$('#k_q').oninput=koenDraw;
+let WX=null;function wxShow(){const el=$('#wx');if(!el)return;if(!WX){el.textContent='';return}const w=WX.sites&&WX.sites[$('#site').value];
+ if(!w){el.textContent='사업소를 고르면 기상청 단기예보로 오늘 폭염·한파 기준을 확인합니다 ('+(WX.status||'')+')';return}
+ const v=(x,u)=>x==null?'—':x+u;el.innerHTML='<b>오늘 기상('+esc(w.area)+')</b> 최고 '+v(w.tmx,'℃')+' · 최저 '+v(w.tmn,'℃')+(w.feels_max!=null?' · 최고 체감 '+w.feels_max+'℃':'')+' — '+(w.alerts.length?'<b style="color:#e2483b">'+esc(w.alerts.map(a=>a[2]).join(' / '))+'</b>':'폭염·한파 기준 해당 없음')+' <span class="muted">(기상청 단기예보 '+esc(WX.base||'')+' 발표, '+esc(WX.status||'')+')</span>'}
+fetch('weather.json?'+Date.now()).then(r=>r.json()).then(w=>{WX=w;wxShow()}).catch(()=>{});
 fetch('sim_pool.json').then(r=>r.json()).then(p=>{POOL=p}).catch(()=>{});
 /* 근거 막대 */
 const B=(l,v,cls,tot)=>`<div class="bar"><span>${esc(l)}</span><span class="t"><i class="${cls}" style="width:${(v/tot*100).toFixed(1)}%"></i></span><span class="v">${v}</span></div>`;
@@ -436,7 +443,7 @@ $('#bars1').innerHTML=`<div class="bar"><span>정비형 작업 631건</span><spa
 const R=[['정지·전원차단 교차확인',273],['타인 가동 통제',65],['방호장치 확인',57],['하강·낙하 방지 확인',28],['말림·협착 비상정지',11],['밀폐공간 감시',5],['충전부 교차확인',2],['해당 없음',190]];
 $('#bars2').innerHTML=R.map(r=>B(r[0],r[1],r[0]==='해당 없음'?'n':'y',273)).join('');
 /* 자료 */
-fetch('sites.json').then(r=>r.json()).then(s=>{SITES=s;$('#site').innerHTML='<option value="">사업소 선택</option>'+s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');$('#s_site').innerHTML=s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');$('#s_site').value='태안사업처';if(!$('#s_site').value)$('#s_site').selectedIndex=0;$('#s_site').onchange();
+fetch('sites.json').then(r=>r.json()).then(s=>{SITES=s;$('#site').addEventListener('change',()=>{wxShow();run()});$('#site').innerHTML='<option value="">사업소 선택</option>'+s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');$('#s_site').innerHTML=s.map(x=>`<option>${esc(x['사업소'])}</option>`).join('');$('#s_site').value='태안사업처';if(!$('#s_site').value)$('#s_site').selectedIndex=0;$('#s_site').onchange();
  $('#sites').innerHTML=s.slice(0,10).map(x=>`<tr><td>${esc(x['사업소'])}</td><td class="n">${esc(x['인원'])}</td><td class="n">${esc(x['호기'])}</td><td class="n">${esc(x['호기per100'])}</td></tr>`).join('')}).catch(()=>{});
 fetch('cases.json').then(async r=>{const tot=4536124;const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#status').textContent='사례 자료 '+Math.min(99,Math.round(got/tot*100))+'% 받는 중…'}
  const blob=new Blob(ch);return JSON.parse(await blob.text())}).then(j=>{C=j.cases;const sits=[...new Set(C.filter(c=>c[0]==='제').map(c=>c[1]))].sort();$('#sit').innerHTML='<option value="auto">자동(문장에서 추정)</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');$('#sit').value='auto';

@@ -1,0 +1,377 @@
+{
+"updated": "2026-12-06 16:17",
+"base": "20261206 1400",
+"source": "기상청 단기예보 조회서비스(공공데이터포털 15084084)",
+"sites": {
+"일산사업소": {
+"area": "경기도 고양시일산동구",
+"nx": 56,
+"ny": 129,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"부산사업소": {
+"area": "부산광역시 사하구",
+"nx": 96,
+"ny": 74,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"안양사업소": {
+"area": "경기도 안양시동안구",
+"nx": 59,
+"ny": 123,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"분당사업소": {
+"area": "경기도 성남시분당구",
+"nx": 62,
+"ny": 123,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"남제주사업소": {
+"area": "제주특별자치도 서귀포시 안덕면",
+"nx": 49,
+"ny": 32,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"서울사업소": {
+"area": "서울특별시 마포구",
+"nx": 59,
+"ny": 127,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"울산사업소": {
+"area": "울산광역시 남구",
+"nx": 102,
+"ny": 84,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"군산사업소": {
+"area": "전북특별자치도 군산시",
+"nx": 56,
+"ny": 92,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"제주사업소": {
+"area": "제주특별자치도 제주시",
+"nx": 53,
+"ny": 38,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"하동사업처": {
+"area": "경상남도 하동군 금성면",
+"nx": 75,
+"ny": 70,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"김포사업소": {
+"area": "경기도 김포시",
+"nx": 55,
+"ny": 128,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"영흥사업처": {
+"area": "인천광역시 옹진군 영흥면",
+"nx": 51,
+"ny": 120,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"태안사업처": {
+"area": "충청남도 태안군 원북면",
+"nx": 48,
+"ny": 110,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"안동사업소": {
+"area": "경상북도 안동시 풍천면",
+"nx": 87,
+"ny": 105,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"신세종사업소": {
+"area": "세종특별자치시 세종특별자치시",
+"nx": 66,
+"ny": 103,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"신보령사업소": {
+"area": "충청남도 보령시 주교면",
+"nx": 53,
+"ny": 101,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"삼척사업소": {
+"area": "강원특별자치도 삼척시",
+"nx": 98,
+"ny": 125,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"평택사업소": {
+"area": "경기도 평택시 포승읍",
+"nx": 58,
+"ny": 114,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"삼천포사업처": {
+"area": "경상남도 고성군 하이면",
+"nx": 81,
+"ny": 70,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"당진사업처": {
+"area": "충청남도 당진시 석문면",
+"nx": 53,
+"ny": 114,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"보령사업처": {
+"area": "충청남도 보령시 주교면",
+"nx": 53,
+"ny": 101,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"동해사업소": {
+"area": "강원특별자치도 동해시",
+"nx": 97,
+"ny": 127,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"새울2시운전사업소": {
+"area": "울산광역시 울주군 서생면",
+"nx": 102,
+"ny": 80,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"새울1사업처": {
+"area": "울산광역시 울주군 서생면",
+"nx": 102,
+"ny": 80,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"한울3사업소": {
+"area": "경상북도 울진군 북면",
+"nx": 101,
+"ny": 118,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"한울2사업처": {
+"area": "경상북도 울진군 북면",
+"nx": 101,
+"ny": 118,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"한울1사업처": {
+"area": "경상북도 울진군 북면",
+"nx": 101,
+"ny": 118,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"신한울1사업소": {
+"area": "경상북도 울진군 북면",
+"nx": 101,
+"ny": 118,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"월성3사업소": {
+"area": "경상북도 경주시 문무대왕면",
+"nx": 104,
+"ny": 89,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"월성1사업소": {
+"area": "경상북도 경주시 문무대왕면",
+"nx": 104,
+"ny": 89,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"월성2사업처": {
+"area": "경상북도 경주시 문무대왕면",
+"nx": 104,
+"ny": 89,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"고리3사업소": {
+"area": "부산광역시 기장군 장안읍",
+"nx": 101,
+"ny": 79,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"고리2사업처": {
+"area": "부산광역시 기장군 장안읍",
+"nx": 101,
+"ny": 79,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"고리1사업소": {
+"area": "부산광역시 기장군 장안읍",
+"nx": 101,
+"ny": 79,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"신서천사업소": {
+"area": "충청남도 서천군 서면",
+"nx": 53,
+"ny": 96,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"서인천사업처": {
+"area": "인천광역시 서해구",
+"nx": 55,
+"ny": 126,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"인천사업소": {
+"area": "인천광역시 서해구",
+"nx": 55,
+"ny": 126,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"여수사업처": {
+"area": "전남광주통합특별시 여수시",
+"nx": 73,
+"ny": 66,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"한빛1사업처": {
+"area": "전남광주통합특별시 영광군 홍농읍",
+"nx": 51,
+"ny": 79,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"한빛2사업소": {
+"area": "전남광주통합특별시 영광군 홍농읍",
+"nx": 51,
+"ny": 79,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+},
+"한빛3사업처": {
+"area": "전남광주통합특별시 영광군 홍농읍",
+"nx": 51,
+"ny": 79,
+"tmx": null,
+"tmn": null,
+"feels_max": null,
+"alerts": []
+}
+},
+"status": "인증키 미설정 — GitHub Secrets 의 DATA_GO_KR_KEY 를 넣으면 다음 실행부터 실예보로 바뀝니다"
+}
