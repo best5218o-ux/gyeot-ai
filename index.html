@@ -52,9 +52,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </style>
 <header class="band top">
  <div class="wrap">
-  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v8 (2026-12-06)</p>
+  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v9 (2026-12-06)</p>
   <h1>곁AI — 정비작업자를 혼자 두지 않는 AI</h1>
-  <p class="lede">작업지시 한 줄을 넣으면, 고용노동부가 공개한 중대재해 사례 6,032건(고위험요인 SIF 아카이브)에서 닮은 사례를 찾고, 작업문장 분류기와 법령·감독 기준으로 「이 작업은 두 번째 사람이 있어야 하는가」를 판정합니다. 그 사람이 맡을 역할과 작업 전 확인 항목도 내놓습니다.</p>
+  <p class="lede">작업지시 한 줄을 넣으면, 고용노동부가 공개한 중대재해 사례 6,032건(고위험요인 SIF 아카이브)에서 닮은 사례를 찾고, 작업문장 분류기와 2인 기준으로 「이 작업은 두 번째 사람이 있어야 하는가」를 판정합니다. 그 사람이 맡을 역할과 작업 전 확인 항목도 내놓습니다.</p>
   <div class="grid">
    <form class="panel" id="f" autocomplete="off">
     <div class="chips" id="presets"></div>
@@ -185,16 +185,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
    <tr><td>검색 없이 작업 유형별 평균만</td><td class="n">0.943</td><td class="n">—</td></tr>
    <tr><td>시간 분할(2021년까지 학습 → 2022~23년 1,370건)</td><td class="n">0.968</td><td class="n">78.0%</td></tr></tbody></table></div>
    <p class="small muted">검색 없이 작업 유형별 평균만 써도 0.943이 나올 만큼, 구분력의 대부분은 작업 유형과 설비에서 나옵니다. 그래서 시범에서는 한전KPS 작업지시의 작업 코드와 설비 분류를 유형에 미리 대응시키고, 문장 검색은 근거 사례를 보여 주는 데 씁니다. 모든 값은 중대재해 사례 안에서의 구분 성능이며, 정비형 631건 안에서만 보면 AUC는 0.783입니다. 업종 분류가 전기·가스·증기·수도사업인 사례는 15건, 개요·기인물에 발전소·보일러·터빈·변압기·변전 같은 발전·전력설비 낱말이 나오는 사례는 87건입니다.</p>
-   <h3>작업문장 분류기 — 판정기를 확정한 뒤 처음 여는 모의 문장으로 잰 값</h3>
-   <p class="muted">발전정비 모의 작업 문장 2,440개(2인 1,142, 혼자 해도 되는 일 1,298)로 글자 단위 분류기를 학습해 브라우저에서 바로 계산합니다. 시험 문장은 학습 문장과 작성 세션을 나누어 만들었고 같은 문장은 없습니다. 정답은 「일곱 갈래(밀폐공간, 화기, 전기가 흐르는 부분, 회전체·기계 분해, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
-   <div class="scroll"><table><thead><tr><th>최종 시험 160개 (v8 확정 뒤 한 번 측정)</th><th class="n">낱말 규칙만(v5)</th><th class="n">v7</th><th class="n">v8</th></tr></thead><tbody>
-   <tr><td>약어 작업명 고위험 40개(「○○ O/H」 등) → 「단독 수행 불가」</td><td class="n">21</td><td class="n">33</td><td class="n">40</td></tr>
-   <tr><td>풀어 쓴 고위험 정비 30개 → 「단독 수행 불가」</td><td class="n">23</td><td class="n">30</td><td class="n">30</td></tr>
-   <tr><td>설비 본체 경정비 40개(전원 차단 후 표시등 교체 등) → 「2인 기준 해당 없음」</td><td class="n">31</td><td class="n">35</td><td class="n">40</td></tr>
-   <tr><td>설비 주변 경정비 20개(명찰·청소 등) → 「2인 기준 해당 없음」</td><td class="n">19</td><td class="n">19</td><td class="n">19</td></tr>
-   <tr><td>도면·전산·교육 등 비접촉 30개 → 「2인 기준 해당 없음」</td><td class="n">22</td><td class="n">30</td><td class="n">30</td></tr>
-   <tr><td>전체 일치</td><td class="n">116/160</td><td class="n">147/160</td><td class="n">159/160</td></tr></tbody></table></div>
-   <p class="small muted">고치는 과정: 낱말 규칙만 쓰던 판 → 분류기 추가(v6, 손대는 일을 거의 모두 2인으로 올림) → 경정비 학습 추가(v7, 「○○ O/H」 같은 약어 작업명을 놓침) → 약어·설비 본체 경정비 학습과 높이 숫자 판정 추가(v8). 판마다 새 시험 문장을 따로 만들어 한 번씩 쟀습니다(120개 118, 150개 150, 160개 159). 학습 문장 안 5겹 교차검증에서는 최종 판정 일치 94.8%, 2인 문장을 놓친 비율 2.5%입니다. 문장과 정답은 생성형 AI로 만든 모의 자료이므로, 시범에서는 한전KPS 작업지시 원문과 사업소 지침의 단독 허용 작업 목록으로 다시 잽니다.</p>
+   <h3>작업문장 판정 시험 — 판을 고칠 때마다 새 문장으로 잰 값</h3>
+   <p class="muted">발전정비 모의 작업 문장 2,440개(2인 1,142, 혼자 해도 되는 일 1,298)로 글자 단위 분류기를 학습했고, 여기에 2인 기준 10가지와 「장소·상태 기준」(탱크 안, 비계 위, 가드 안쪽, 살아 있는 전기 등은 일이 가벼워도 2인)을 더해 판정합니다. 정답은 「일곱 갈래(밀폐공간, 화기, 전기가 흐르는 부분, 회전체·기계 분해, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
+   <div class="scroll"><table><thead><tr><th>시험 문장(판마다 새로 만듦)</th><th class="n">직전 판</th><th class="n">고친 판(첫 측정)</th><th class="n">배포판 v9</th></tr></thead><tbody>
+   <tr><td>120개 — 고위험 60·비접촉 60</td><td class="n">90</td><td class="n">118</td><td class="n">118</td></tr>
+   <tr><td>150개 — 설비 주변 경정비 50개 추가</td><td class="n">126</td><td class="n">150</td><td class="n">150</td></tr>
+   <tr><td>160개 — 약어 작업명(「○○ O/H」)·설비 본체 경정비 추가</td><td class="n">147</td><td class="n">159</td><td class="n">159</td></tr>
+   <tr><td>140개 — 속이기 쉬운 문장(탱크 안에서 명찰 교체 등)</td><td class="n">133</td><td class="n">137</td><td class="n">138</td></tr>
+   <tr><td>독립 검토자가 직접 지은 탐침 192개</td><td class="n">—</td><td class="n">—</td><td class="n">170</td></tr></tbody></table></div>
+   <p class="small muted">네 묶음의 2인 문장 260개 가운데 배포판이 「단독 수행 불가」로 올린 것은 259개, 「조건부 단독」 1개, 초록(「2인 기준 해당 없음」)으로 놓친 것은 없습니다. 140개 묶음은 첫 측정(137) 뒤 「그라인더로」 한 낱말을 기준에 더해 138이 됐습니다. 검토자 탐침에서는 2인 문장 97개를 모두 잡았고, 틀린 22개는 모두 혼자 해도 되는 경정비를 2인·조건부로 올린 것입니다(조건을 적지 않은 설비 본체 경정비 20개 중 16개). 학습 문장 안 5겹 교차검증에서는 판정 일치 94.8%, 2인 문장을 놓친 비율 2.5%였습니다. 문장과 정답은 생성형 AI로 만든 모의 자료이므로, 시범에서는 한전KPS 작업지시 원문과 사업소 지침의 단독 허용 작업 목록으로 다시 잽니다.</p>
    <h3>시범 사업소 후보 — 인력 100명당 정비 호기</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>사업소</th><th class="n">인원</th><th class="n">호기</th><th class="n">100명당 호기</th></tr></thead><tbody id="sites"></tbody></table></div>
    <p class="small muted">한전KPS 공공데이터 「사업소별 정비인력 수급현황(2026-06-30)」과 「발전소 기준정보(2025-08-31)」를 사업소명으로 결합(41곳 일치, 영구정지 제외).</p>
@@ -216,6 +215,11 @@ const CAT2RULE={'밀폐':'밀폐공간','가스':'가스·위험물','감전':'�
 const ABBR=[[/O\/H|오버홀/i,'분해정비'],[/M\/S/i,'메커니컬 씰'],[/\bPM\b/,'예방정비 점검'],[/SWGR/i,'배전반 차단기'],[/\bMCC\b/i,'전동기제어반'],[/\b[GVA]CB\b/i,'차단기'],[/\bGIS\b/i,'가스절연개폐장치 고압'],[/\bBFP\b/i,'급수펌프'],[/\bCWP\b/i,'순환수펌프'],[/\bCEP\b/i,'복수펌프'],[/\bID ?F(an)?\b/i,'유인송풍기'],[/\bFD ?F(an)?\b/i,'압입송풍기'],[/\bPA ?F(an)?\b/i,'1차공기송풍기'],[/\bMOV\b/i,'전동밸브'],[/\bGT\b/,'가스터빈'],[/\bHRSG\b/i,'배열회수보일러'],[/\bE(S)?P\b/,'전기집진기'],[/\bFGD\b/i,'탈황설비']];
 function expand(t){const add=[];for(const [re,w] of ABBR)if(re.test(t)&&!t.includes(w))add.push(w);return add.length?t+' '+add.join(' '):t}
 function highM(t){let mx=0;for(const m of t.matchAll(/(?:지상|높이|H ?=?|EL\.? ?\+?)\s*(\d+(?:\.\d+)?) ?m(?![a-zA-Z²³])|(\d+(?:\.\d+)?) ?m\s*(?:플랫폼|데크|높이|상부|고소|지점)/g))mx=Math.max(mx,parseFloat(m[1]||m[2]));return mx}
+const CONT='(탱크|맨홀|덕트|피트|사일로|전력구|공동구|흡수탑|드럼|집진기|호퍼|저장조|저류조|복수기|수실|워터박스|반응기|용기|챔버|연도|노)';
+const HARD=[['밀폐공간',new RegExp(CONT+'[^,.·]{0,8}?(내부|안쪽|안으로|안에서?|안 |속으로|속에서?)|입조|노 ?내|보일러 ?내부')],['추락',/(비계|사다리|지붕|철탑|달비계|고소작업대|고소작업차|연돌|굴뚝)[^,.·]{0,8}?(위|상부|올라|타고|꼭대기)/],['회전·협착',/가드 ?(안|내부|떼|열|해체|제거|밖에서 손)|덮개 ?(열고|떼고)|운전 ?중[^,.·]{0,14}(안쪽|내부|진입|손 ?넣|손을 넣)|손 ?넣어/],['화기',/용접(?!기|봉|사|부 ?검사)|용단|가스 ?절단|산소 ?절단|그라인딩|그라인더로|토치/],['감전',/활선|충전 ?중|살아 ?있는/],['하강·깔림',/(들어 ?올린|매단|매달린|인양 ?중인?)[^,.·]{0,12}(아래|밑|하부)/],['잔압·고온 유체',/(커버|플랜지|본넷|점검구|점검문|스트레이너)[^,.·]{0,4}(열어|열고|개방)|루트밸브 ?개방/]];
+const DOC=/도면|계획서|절차서|허가서|일지|전산|입력|등록|검토|작성|수강|강의|교육|교재|자료|보고서|견적|발주|재고|목록|대장|회의|인쇄|출력|제본|스캔|업로드|열람|조회|CCTV|SCADA|DCS ?(화면|트렌드)|사진 ?(정리|대지)|명단|일정|공정표|성적서|검사증|유효기간|ERP|CMMS|P&ID|CAD|수량|반납|보관함|편집|견학|안내/;
+const ENTRY=/진입|들어가|들어감|내려가|올라가|입조|손 ?넣/;
+function hardHits(hay,hm){const hs=HARD.filter(h=>h[1].test(hay)).map(h=>h[0]);if(hm>=2&&!hs.includes('추락'))hs.push('추락');if(!hs.length)return [];if(DOC.test(hay)&&!ENTRY.test(hay))return [];return hs}
 function cgrams(t){const out=new Map(),add=g=>out.set(g,(out.get(g)||0)+1);for(let w of t.toLowerCase().split(/\s+/)){if(!w)continue;w=' '+w+' ';const L=w.length;for(let n=2;n<=4;n++){let o=0;add(w.slice(o,o+n));while(o+n<L){o++;add(w.slice(o,o+n))}if(o===0)break}}return out}
 function clf(t){if(!MODEL||!t)return [null,''];const g=cgrams(t);let ss=0;const ws=[];for(const [k,tf] of g){const e=MODEL.g[k];if(!e)continue;const w=(1+Math.log(tf))*e[0];ws.push([e,w]);ss+=w*w}const nrm=Math.sqrt(ss)||1;let z=MODEL.b;const cz=MODEL.cb.slice();for(const [e,w] of ws){const x=w/nrm;z+=x*e[1];for(let c=0;c<cz.length;c++)cz[c]+=x*e[2+c]}let bi=0;for(let c=1;c<cz.length;c++)if(cz[c]>cz[bi])bi=c;return [1/(1+Math.exp(-z)),MODEL.cats[bi]]}
 const PRE=[
@@ -261,7 +265,7 @@ function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.t
   if(hits.length&&pc>=gate){fired=hits;p=Math.max(pc,hits.reduce((m,r)=>Math.max(m,r[2]),0))}
   else if(hits.length){note='기준 낱말('+hits.map(r=>r[0]).join(', ')+')은 있으나 기준에 해당하지 않는 작업으로 분류'}
   else if(pc>=.5){const r=RULES.find(r=>r[0]===CAT2RULE[pcat]);if(r){fired=[r.slice()];fired[0][3]='분류기 추정 — 확인 필요'}}
-  if(hm>=2&&p<.5){const r=RULES.find(r=>r[0]==='추락');fired=[r];note='';p=.5}
+  const hh=hardHits(hay,hm);if(hh.length){const fl=hh.includes('밀폐공간')?.8:.5;if(p<fl){p=fl;note=''}const add=RULES.filter(r=>hh.includes(r[0])&&!fired.some(f=>f[0]===r[0]));fired=fired.filter(f=>f[3]!=='분류기 추정 — 확인 필요'||!add.length).concat(add)}
   if(sit!=='auto'&&tr>=.5)p=Math.max(p,tr)}
  gauge(p);
  $('#vsub').textContent=(pc===null?'':'문장 분류기 '+Math.round(pc*100)+' · ')+'닮은 사례의 교차확인 유형 비율 '+Math.round(p0*100)+(fired.length?' · 적용 기준: '+fired.map(r=>r[0]+'('+r[3]+')').join(', '):'')+(note?' · '+note:'')+(sit!=='auto'&&typ?' · 작업 유형 선택: '+typ+(tr?' ('+Math.round(tr*100)+'%)':''):'');
