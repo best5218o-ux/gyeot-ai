@@ -44,27 +44,34 @@ def level(fmax, tmn, month):
 
 def main():
     now = dt.datetime.now(KST); bd, bt = base_time(now); today = now.strftime('%Y%m%d')
-    res = {'updated': now.strftime('%Y-%m-%d %H:%M'), 'base': f'{bd} {bt}', 'source': '기상청 단기예보 조회서비스(공공데이터포털 15084084)', 'sites': {}}
+    res = {'updated': now.strftime('%Y-%m-%d %H:%M'), 'base': f'{bd} {bt}', 'source': '기상청 단기예보 조회서비스(공공데이터포털 15084084)', 'window': '앞으로 24시간 최고·체감, 다음 아침 최저(TMN)', 'sites': {}}
     if not KEY:
         res['status'] = '인증키 미설정 — GitHub Secrets 의 DATA_GO_KR_KEY 를 넣으면 다음 실행부터 실예보로 바뀝니다'
     cache = {}; err = 0
     for name, g in SITES.items():
         k = (g['nx'], g['ny'])
         if KEY and k not in cache:
-            try: cache[k] = fetch(g['nx'], g['ny'], bd, bt)
-            except Exception as e: cache[k] = None; err += 1; print('fail', name, e, file=sys.stderr)
+            for t in range(3):
+                try: cache[k] = fetch(g['nx'], g['ny'], bd, bt); break
+                except Exception as e:
+                    cache[k] = None; print('retry', t + 1, name, e, file=sys.stderr); import time; time.sleep(3 * (t + 1))
+            if cache[k] is None: err += 1
         items = cache.get(k) or []
-        day = [i for i in items if i['fcstDate'] == today] or [i for i in items if i['fcstDate'] > today][:300]
-        def vals(c): return [float(i['fcstValue']) for i in day if i['category'] == c and i['fcstValue'] not in ('', '-999')]
-        tmp, reh, tmx, tmn = vals('TMP'), vals('REH'), vals('TMX'), vals('TMN')
+        now_key = now.strftime('%Y%m%d%H00'); end_key = (now + dt.timedelta(hours=24)).strftime('%Y%m%d%H00')
+        win = [i for i in items if now_key <= i['fcstDate'] + i['fcstTime'] <= end_key]
+        def vals(c, src): return [float(i['fcstValue']) for i in src if i['category'] == c and i['fcstValue'] not in ('', '-999')]
         hours = {}
-        for i in day:
-            if i['category'] in ('TMP', 'REH'): hours.setdefault(i['fcstTime'], {})[i['category']] = float(i['fcstValue'])
+        for i in win:
+            if i['category'] in ('TMP', 'REH'): hours.setdefault(i['fcstDate'] + i['fcstTime'], {})[i['category']] = float(i['fcstValue'])
         feels = [feels_summer(h['TMP'], h['REH']) for h in hours.values() if 'TMP' in h and 'REH' in h]
         fmax = round(max(feels), 1) if feels else None
-        tmin = min(tmn) if tmn else (min(tmp) if tmp else None)
+        tmps = vals('TMP', win)
+        # 아침 최저: 앞으로 가장 먼저 오는 날의 TMN(일 최저기온)
+        tmn_items = sorted([i for i in items if i['category'] == 'TMN' and i['fcstDate'] + i['fcstTime'] >= now_key], key=lambda i: i['fcstDate'])
+        tmin = float(tmn_items[0]['fcstValue']) if tmn_items else (min(tmps) if tmps else None)
+        tmn_date = tmn_items[0]['fcstDate'] if tmn_items else None
         res['sites'][name] = {'area': g['area'], 'nx': g['nx'], 'ny': g['ny'],
-                              'tmx': max(tmx) if tmx else (max(tmp) if tmp else None), 'tmn': tmin,
+                              'tmx': max(tmps) if tmps else None, 'tmn': tmin, 'tmn_date': tmn_date,
                               'feels_max': fmax, 'alerts': level(fmax, tmin, now.month)}
     if KEY: res['status'] = f'정상 — 격자 {len(cache)}곳 중 실패 {err}곳'
     json.dump(res, open(os.path.join(root, 'weather.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

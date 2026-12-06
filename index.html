@@ -434,7 +434,7 @@ fetch('koen.json').then(r=>r.json()).then(d=>{KOEN=d;const P=d.filter(k=>k[3]);c
 $('#k_f').onchange=koenDraw;$('#k_q').oninput=koenDraw;
 let WX=null;function wxShow(){const el=$('#wx');if(!el)return;if(!WX){el.textContent='';return}const w=WX.sites&&WX.sites[$('#site').value];
  if(!w){el.textContent='사업소를 고르면 기상청 단기예보로 오늘 폭염·한파 기준을 확인합니다 ('+(WX.status||'')+')';return}
- const v=(x,u)=>x==null?'—':x+u;el.innerHTML='<b>오늘 기상('+esc(w.area)+')</b> 최고 '+v(w.tmx,'℃')+' · 최저 '+v(w.tmn,'℃')+(w.feels_max!=null?' · 최고 체감 '+w.feels_max+'℃':'')+' — '+(w.alerts.length?'<b style="color:#e2483b">'+esc(w.alerts.map(a=>a[2]).join(' / '))+'</b>':'폭염·한파 기준 해당 없음')+' <span class="muted">(기상청 단기예보 '+esc(WX.base||'')+' 발표, '+esc(WX.status||'')+')</span>'}
+ const v=(x,u)=>x==null?'—':x+u;const mo=+String(WX.base||'').slice(4,6);el.innerHTML='<b>기상('+esc(w.area)+', 앞으로 24시간)</b> 최고 '+v(w.tmx,'℃')+' · 다음 아침 최저 '+v(w.tmn,'℃')+(w.feels_max!=null&&mo>=5&&mo<=9?' · 최고 체감 '+w.feels_max+'℃':'')+' — '+(w.alerts.length?'<b style="color:#e2483b">'+esc(w.alerts.map(a=>a[2]).join(' / '))+'</b>':'폭염·한파 기준 해당 없음')+' <span class="muted">(기상청 단기예보 '+esc(WX.base||'')+' 발표, '+esc(WX.status||'')+')</span>'}
 fetch('weather.json?'+Date.now()).then(r=>r.json()).then(w=>{WX=w;wxShow()}).catch(()=>{});
 fetch('sim_pool.json').then(r=>r.json()).then(p=>{POOL=p}).catch(()=>{});
 /* 근거 막대 */
