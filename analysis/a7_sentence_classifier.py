@@ -1,12 +1,12 @@
-# 작업문장 분류기: 학습(A1+A2 800문장) → 브라우저용 가중치(model.json) 내보내기
+# 작업문장 분류기: 학습(A1~A4 1,843문장) → 브라우저용 가중치(model.json) 내보내기
 import json,numpy as np,sys
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_val_predict, StratifiedKFold
-A=json.load(open('analysis/sentences/trainA1.json'))+json.load(open('analysis/sentences/trainA2.json'))+json.load(open('analysis/sentences/trainA3.json'))
+A=json.load(open('analysis/sentences/train_all.json'))  # A1~A4에서 같은 문장(공백·기호 무시)과 시험 문장 겹침을 뺀 1,843문장
 X=[a['q'] for a in A]; y=np.array([a['y'] for a in A])
 v=TfidfVectorizer(analyzer='char_wb',ngram_range=(2,4),min_df=2,sublinear_tf=True); M=v.fit_transform(X)
-m=LogisticRegression(C=3,max_iter=3000)
+m=LogisticRegression(C=30,max_iter=5000)
 cv=cross_val_predict(m,M,y,cv=StratifiedKFold(5,shuffle=True,random_state=0),method='predict_proba')[:,1]
 m.fit(M,y)
 from sklearn.metrics import roc_auc_score
