@@ -1,9 +1,9 @@
-# 작업문장 분류기: 학습(A1~A4 1,843문장) → 브라우저용 가중치(model.json) 내보내기
+# 작업문장 분류기: 학습(A1~A4 2,442문장) → 브라우저용 가중치(model.json) 내보내기
 import json,numpy as np,sys
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_val_predict, StratifiedKFold
-A=json.load(open('analysis/sentences/train_all.json'))  # A1~A4에서 같은 문장(공백·기호 무시)과 시험 문장 겹침을 뺀 1,843문장
+A=json.load(open('analysis/sentences/train_all.json'))  # A1~A4에서 같은 문장(공백·기호 무시)과 시험 문장 겹침을 뺀 2,442문장
 X=[a['q'] for a in A]; y=np.array([a['y'] for a in A])
 v=TfidfVectorizer(analyzer='char_wb',ngram_range=(2,4),min_df=2,sublinear_tf=True); M=v.fit_transform(X)
 m=LogisticRegression(C=30,max_iter=5000)

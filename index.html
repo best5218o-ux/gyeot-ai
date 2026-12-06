@@ -52,7 +52,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </style>
 <header class="band top">
  <div class="wrap">
-  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v7 (2026-12-06)</p>
+  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v8 (2026-12-06)</p>
   <h1>곁AI — 정비작업자를 혼자 두지 않는 AI</h1>
   <p class="lede">작업지시 한 줄을 넣으면, 고용노동부가 공개한 중대재해 사례 6,032건(고위험요인 SIF 아카이브)에서 닮은 사례를 찾고, 작업문장 분류기와 법령·감독 기준으로 「이 작업은 두 번째 사람이 있어야 하는가」를 판정합니다. 그 사람이 맡을 역할과 작업 전 확인 항목도 내놓습니다.</p>
   <div class="grid">
@@ -185,14 +185,16 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
    <tr><td>검색 없이 작업 유형별 평균만</td><td class="n">0.943</td><td class="n">—</td></tr>
    <tr><td>시간 분할(2021년까지 학습 → 2022~23년 1,370건)</td><td class="n">0.968</td><td class="n">78.0%</td></tr></tbody></table></div>
    <p class="small muted">검색 없이 작업 유형별 평균만 써도 0.943이 나올 만큼, 구분력의 대부분은 작업 유형과 설비에서 나옵니다. 그래서 시범에서는 한전KPS 작업지시의 작업 코드와 설비 분류를 유형에 미리 대응시키고, 문장 검색은 근거 사례를 보여 주는 데 씁니다. 모든 값은 중대재해 사례 안에서의 구분 성능이며, 정비형 631건 안에서만 보면 AUC는 0.783입니다. 업종 분류가 전기·가스·증기·수도사업인 사례는 15건, 개요·기인물에 발전소·보일러·터빈·변압기·변전 같은 발전·전력설비 낱말이 나오는 사례는 87건입니다.</p>
-   <h3>작업문장 분류기 — 판정기를 확정한 뒤 처음 여는 문장으로 잰 값</h3>
-   <p class="muted">발전정비 모의 작업 문장 1,843개(2인 794, 혼자 해도 되는 일 1,049)로 글자 단위 분류기를 학습해 브라우저에서 바로 계산합니다. 시험 문장은 학습 문장과 작성 세션을 나누어 따로 만들었고, 같은 문장은 없습니다. 정답은 「2인 기준 일곱 가지(밀폐공간, 화기, 충전부, 회전체·기계 내부, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
-   <div class="scroll"><table><thead><tr><th>최종 시험 150개</th><th class="n">낱말 규칙만(v5)</th><th class="n">분류기(v6)</th><th class="n">v7</th></tr></thead><tbody>
-   <tr><td>고위험 정비 50개 → 「단독 수행 불가」</td><td class="n">26</td><td class="n">49</td><td class="n">50</td></tr>
-   <tr><td>손은 대지만 혼자 해도 되는 경정비 50개 → 「2인 기준 해당 없음」</td><td class="n">31</td><td class="n">28</td><td class="n">50</td></tr>
-   <tr><td>도면·전산·순찰 등 비접촉 50개 → 「2인 기준 해당 없음」</td><td class="n">44</td><td class="n">49</td><td class="n">50</td></tr>
-   <tr><td>전체 일치</td><td class="n">101/150</td><td class="n">126/150</td><td class="n">150/150</td></tr></tbody></table></div>
-   <p class="small muted">v6은 설비에 손대는 일을 거의 모두 2인으로 올렸습니다(경정비 50개 중 28개만 통과). 그래서 「명찰 교체」「지상 통로 청소」 같은 경정비 문장을 학습에 더한 것이 v7입니다. 앞선 최종 시험 120개(고위험 60·비접촉 60)에서는 v5 90, v6 118, v7 119개가 일치했습니다. 학습 문장 안 5겹 교차검증 정확도는 95.7%로, 150개 전부 일치는 같은 방식으로 지은 문장이어서 나온 값입니다. 문장과 정답은 생성형 AI로 만들었으므로, 시범에서는 한전KPS 작업지시 원문과 사업소 지침의 단독 허용 작업 목록으로 다시 잽니다.</p>
+   <h3>작업문장 분류기 — 판정기를 확정한 뒤 처음 여는 모의 문장으로 잰 값</h3>
+   <p class="muted">발전정비 모의 작업 문장 2,440개(2인 1,142, 혼자 해도 되는 일 1,298)로 글자 단위 분류기를 학습해 브라우저에서 바로 계산합니다. 시험 문장은 학습 문장과 작성 세션을 나누어 만들었고 같은 문장은 없습니다. 정답은 「일곱 갈래(밀폐공간, 화기, 전기가 흐르는 부분, 회전체·기계 분해, 2m 이상 높이, 중량물, 계통 개방) 중 하나라도 해당하면 2인」으로 붙였습니다.</p>
+   <div class="scroll"><table><thead><tr><th>최종 시험 160개 (v8 확정 뒤 한 번 측정)</th><th class="n">낱말 규칙만(v5)</th><th class="n">v7</th><th class="n">v8</th></tr></thead><tbody>
+   <tr><td>약어 작업명 고위험 40개(「○○ O/H」 등) → 「단독 수행 불가」</td><td class="n">21</td><td class="n">33</td><td class="n">40</td></tr>
+   <tr><td>풀어 쓴 고위험 정비 30개 → 「단독 수행 불가」</td><td class="n">23</td><td class="n">30</td><td class="n">30</td></tr>
+   <tr><td>설비 본체 경정비 40개(전원 차단 후 표시등 교체 등) → 「2인 기준 해당 없음」</td><td class="n">31</td><td class="n">35</td><td class="n">40</td></tr>
+   <tr><td>설비 주변 경정비 20개(명찰·청소 등) → 「2인 기준 해당 없음」</td><td class="n">19</td><td class="n">19</td><td class="n">19</td></tr>
+   <tr><td>도면·전산·교육 등 비접촉 30개 → 「2인 기준 해당 없음」</td><td class="n">22</td><td class="n">30</td><td class="n">30</td></tr>
+   <tr><td>전체 일치</td><td class="n">116/160</td><td class="n">147/160</td><td class="n">159/160</td></tr></tbody></table></div>
+   <p class="small muted">고치는 과정: 낱말 규칙만 쓰던 판 → 분류기 추가(v6, 손대는 일을 거의 모두 2인으로 올림) → 경정비 학습 추가(v7, 「○○ O/H」 같은 약어 작업명을 놓침) → 약어·설비 본체 경정비 학습과 높이 숫자 판정 추가(v8). 판마다 새 시험 문장을 따로 만들어 한 번씩 쟀습니다(120개 118, 150개 150, 160개 159). 학습 문장 안 5겹 교차검증에서는 최종 판정 일치 94.8%, 2인 문장을 놓친 비율 2.5%입니다. 문장과 정답은 생성형 AI로 만든 모의 자료이므로, 시범에서는 한전KPS 작업지시 원문과 사업소 지침의 단독 허용 작업 목록으로 다시 잽니다.</p>
    <h3>시범 사업소 후보 — 인력 100명당 정비 호기</h3>
    <div class="scroll"><table class="stack"><thead><tr><th>사업소</th><th class="n">인원</th><th class="n">호기</th><th class="n">100명당 호기</th></tr></thead><tbody id="sites"></tbody></table></div>
    <p class="small muted">한전KPS 공공데이터 「사업소별 정비인력 수급현황(2026-06-30)」과 「발전소 기준정보(2025-08-31)」를 사업소명으로 결합(41곳 일치, 영구정지 제외).</p>
@@ -211,13 +213,16 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C=[],IDX=null,NORM=null,SITES=[],TR={},MODEL=null;
 const CAT2RULE={'밀폐':'밀폐공간','가스':'가스·위험물','감전':'감전','회전협착':'회전·협착','정지잠금':'정지·잠금','잔압고온':'잔압·고온 유체','하강깔림':'하강·깔림','인양':'인양','추락':'추락','화기':'화기'};
+const ABBR=[[/O\/H|오버홀/i,'분해정비'],[/M\/S/i,'메커니컬 씰'],[/\bPM\b/,'예방정비 점검'],[/SWGR/i,'배전반 차단기'],[/\bMCC\b/i,'전동기제어반'],[/\b[GVA]CB\b/i,'차단기'],[/\bGIS\b/i,'가스절연개폐장치 고압'],[/\bBFP\b/i,'급수펌프'],[/\bCWP\b/i,'순환수펌프'],[/\bCEP\b/i,'복수펌프'],[/\bID ?F(an)?\b/i,'유인송풍기'],[/\bFD ?F(an)?\b/i,'압입송풍기'],[/\bPA ?F(an)?\b/i,'1차공기송풍기'],[/\bMOV\b/i,'전동밸브'],[/\bGT\b/,'가스터빈'],[/\bHRSG\b/i,'배열회수보일러'],[/\bE(S)?P\b/,'전기집진기'],[/\bFGD\b/i,'탈황설비']];
+function expand(t){const add=[];for(const [re,w] of ABBR)if(re.test(t)&&!t.includes(w))add.push(w);return add.length?t+' '+add.join(' '):t}
+function highM(t){let mx=0;for(const m of t.matchAll(/(?:지상|높이|H ?=?|EL\.? ?\+?)\s*(\d+(?:\.\d+)?) ?m(?![a-zA-Z²³])|(\d+(?:\.\d+)?) ?m\s*(?:플랫폼|데크|높이|상부|고소|지점)/g))mx=Math.max(mx,parseFloat(m[1]||m[2]));return mx}
 function cgrams(t){const out=new Map(),add=g=>out.set(g,(out.get(g)||0)+1);for(let w of t.toLowerCase().split(/\s+/)){if(!w)continue;w=' '+w+' ';const L=w.length;for(let n=2;n<=4;n++){let o=0;add(w.slice(o,o+n));while(o+n<L){o++;add(w.slice(o,o+n))}if(o===0)break}}return out}
 function clf(t){if(!MODEL||!t)return [null,''];const g=cgrams(t);let ss=0;const ws=[];for(const [k,tf] of g){const e=MODEL.g[k];if(!e)continue;const w=(1+Math.log(tf))*e[0];ws.push([e,w]);ss+=w*w}const nrm=Math.sqrt(ss)||1;let z=MODEL.b;const cz=MODEL.cb.slice();for(const [e,w] of ws){const x=w/nrm;z+=x*e[1];for(let c=0;c<cz.length;c++)cz[c]+=x*e[2+c]}let bi=0;for(let c=1;c<cz.length;c++)if(cz[c]>cz[bi])bi=c;return [1/(1+Math.exp(-z)),MODEL.cats[bi]]}
 const PRE=[
  ['컨베이어 풀리 점검(1인)','석탄 이송 컨베이어 헤드 풀리 이물질 제거 및 벨트 점검, 작업자 1명','비정형 작업(이물질 제거·청소)','컨베이어',1],
  ['보일러 내부 진입','보일러 내부 진입하여 수관 용접 보수, 내부 환기 상태 확인 필요','피트, 맨홀, 오·폐수 처리시설 등 밀폐된 장소에서 작업','보일러',2],
  ['변압기 정비','소내 변압기 부싱 점검 및 단자 체결, 인접 설비 충전 중','전기설비 취급 작업','변압기',2],
- ['선반 가공','공작실에서 범용 선반으로 펌프 축 슬리브 외경 가공, 회전하는 가공물 표면 다듬기','가공설비 등 사용 작업','선반',2],
+ ['CWP #2 O/H(약어)','CWP #2 O/H','비정형 작업(정비·수리·교체·조정)','순환수펌프',2],
  ['계측 기록 순회','지상 통로를 따라 계기판 지시값 확인 및 사진 기록, 설비 조작 없음','작업장소 통행·이동','계기판',1],
  ['명찰 교체(경정비)','터빈동 1층 통로 밸브 핸들 명찰 교체(지상, 계통 개방 없음)','','명찰',1]];
 $('#presets').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${esc(p[0])}</button>`).join('');
@@ -237,11 +242,11 @@ const RULES=[
  ['가스·위험물',/수소|가스 ?치환|가스 ?방출|퍼지|황화수소|독성가스|폭발 ?위험|인화성/,.6,'제안','가스 농도 감시와 구조 대기 — 측정값 기록, 환기 확인','가스 누출·질식·폭발'],
  ['감전',/kV|충전부|활선|차단기|단자함|배전반|변압기|절연저항|수배전/,.5,'제안','정전·검전·접지 교차확인과 감전 구조 대기','감전'],
  ['회전·협착',/(범용|CNC|공작|가공|연마|절삭).{0,12}선반|선반.{0,12}(가공|연마|절삭|작업)|회전하는|회전체|회전부|컨베이어|풀리|롤러|혼합기|교반기|분쇄기|파쇄기|드릴링|밀링|연삭기|스크류|구동부|커플링|터닝기어|호퍼.{0,8}(막힘|뚫)|슈트.{0,8}막힘/,.5,'감독 요구','회전·협착 설비 비상정지 담당 — 비상정지 위치에서 대기','회전·협착 설비 말림·끼임'],
- ['정지·잠금',/(분해|교체|정비|수리|청소|주입|조정|해체|이물질|세정|점검).{0,30}(펌프|송풍기|팬|전동기|모터|압축기|터빈|컨베이어|감속기|기어|씰|베어링|패킹|그리스|벨트|임펠러|교반기)|(펌프|송풍기|팬|전동기|모터|압축기|터빈|컨베이어|감속기|기어|씰|베어링|패킹|임펠러|교반기).{0,30}(분해|교체|정비|수리|청소|주입|조정|해체|이물질|세정|점검)|운전 ?중/,.5,'법정 조치의 교차확인','정지·잠금 교차확인 — 운전 정지, 기동장치 잠금·표지를 두 사람이 확인(기준규칙 제92조)','설비 미정지·불시 가동 끼임'],
+ ['정지·잠금',/(분해|교체|정비|수리|청소|주입|조정|해체|이물질|세정|점검).{0,30}(펌프|송풍기|팬|전동기|모터|압축기|터빈|컨베이어|감속기|기어|씰|베어링|패킹|그리스|벨트|임펠러|교반기)|(펌프|송풍기|팬|전동기|모터|압축기|터빈|컨베이어|감속기|기어|씰|베어링|패킹|임펠러|교반기).{0,30}(분해|교체|정비|수리|청소|주입|조정|해체|이물질|세정|점검)|운전 ?중|O\/H|오버홀|분해 ?(점검|정비)/,.5,'법정 조치의 교차확인','정지·잠금 교차확인 — 운전 정지, 기동장치 잠금·표지를 두 사람이 확인(기준규칙 제92조)','설비 미정지·불시 가동 끼임'],
  ['잔압·고온 유체',/잔압|계통 ?격리|주증기|고압 ?증기|압력 ?배출|고온 ?유체|스팀/,.5,'제안','계통 격리·잔압 배출 교차확인 — 격리 표지와 밸브 잠금을 두 사람이 확인','잔압·고온 유체 분출'],
  ['하강·깔림',/잭으로|들어 ?올린|받쳐 ?놓은|케이싱 ?밑|하부로 들어|밑으로 들어|아래로 들어/,.5,'제안','들어올린 설비의 안전블록·지지대 교차확인과 구조 대기','들어올린 설비 하강·깔림'],
  ['인양',/크레인|인양|호이스트|줄걸이|체인블록|중량물/,.5,'법정 신호','신호수·유도자 — 인양 경로 통제와 신호','인양물 낙하·충돌'],
- ['추락',/고소|비계|사다리|지붕|철탑|달비계|작업발판|꼭대기|옥상 ?난간|상부 ?데크|지상 ?\d+ ?m|높이 ?\d+ ?m/,.5,'제안','추락 시 구조 요청과 사다리·발판 지지, 안전대 체결 교차확인','추락'],
+ ['추락',/고소|비계|사다리|지붕|철탑|달비계|작업발판|꼭대기|옥상 ?난간|상부 ?데크/,.5,'제안','추락 시 구조 요청과 사다리·발판 지지, 안전대 체결 교차확인','추락'],
  ['화기',/용접|용단|가스절단|화기 ?작업|그라인더.{0,8}절단|절단.{0,8}그라인더|불티/,.5,'법정 화재감시자','화재감시자 — 가연물 인근 등 제241조의2 해당 여부 확인 후 배치','용접·용단 불티 화재'],
 ];
 function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.trim();
@@ -249,12 +254,14 @@ function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.t
  const sit=$('#sit').value;const text=(sit==='auto'?'':sit+' ')+ov+' '+qv;const top=search(text,30);let ws=0,wy=0;const rc={};
  for(const [i,s] of top){ws+=s;wy+=s*C[i][7];if(C[i][6])rc[C[i][6]]=(rc[C[i][6]]||0)+s}
  let p0=ws?wy/ws:0;let typ='';if(sit!=='auto'){typ=sit}else{const tw={};let tt=0;for(const [i,s] of top.slice(0,10)){tw[C[i][1]]=(tw[C[i][1]]||0)+s;tt+=s}const b=Object.entries(tw).sort((a,b)=>b[1]-a[1])[0];if(b&&b[1]/tt>=.4)typ=b[0]}const tr=TR[typ]||0;let ppl=Math.max(1,Math.round(+$('#ppl').value||1));$('#ppl').value=ppl;
- const hay=(ov+' '+qv).trim();const [pc,pcat]=clf(qv||ov);const hits=RULES.filter(r=>r[1].test(hay));let fired=[],note='',p;
+ const hay=expand((ov+' '+qv).trim());const [pc,pcat]=clf(qv||ov);const hm=highM(hay);const hits=RULES.filter(r=>r[1].test(hay)||(r[0]==='추락'&&hm>=2));let fired=[],note='',p;
  if(pc===null){fired=hits;p=Math.max(p0,fired.reduce((m,r)=>Math.max(m,r[2]),0))}
  else{p=pc;
-  if(hits.length&&pc>=.3){fired=hits;p=Math.max(pc,hits.reduce((m,r)=>Math.max(m,r[2]),0))}
+  const gate=hits.some(r=>['밀폐공간','화기','인양'].includes(r[0]))?.2:.3;
+  if(hits.length&&pc>=gate){fired=hits;p=Math.max(pc,hits.reduce((m,r)=>Math.max(m,r[2]),0))}
   else if(hits.length){note='기준 낱말('+hits.map(r=>r[0]).join(', ')+')은 있으나 기준에 해당하지 않는 작업으로 분류'}
-  else if(pc>=.5){const r=RULES.find(r=>r[0]===CAT2RULE[pcat]);if(r)fired=[r]}
+  else if(pc>=.5){const r=RULES.find(r=>r[0]===CAT2RULE[pcat]);if(r){fired=[r.slice()];fired[0][3]='분류기 추정 — 확인 필요'}}
+  if(hm>=2&&p<.5){const r=RULES.find(r=>r[0]==='추락');fired=[r];note='';p=.5}
   if(sit!=='auto'&&tr>=.5)p=Math.max(p,tr)}
  gauge(p);
  $('#vsub').textContent=(pc===null?'':'문장 분류기 '+Math.round(pc*100)+' · ')+'닮은 사례의 교차확인 유형 비율 '+Math.round(p0*100)+(fired.length?' · 적용 기준: '+fired.map(r=>r[0]+'('+r[3]+')').join(', '):'')+(note?' · '+note:'')+(sit!=='auto'&&typ?' · 작업 유형 선택: '+typ+(tr?' ('+Math.round(tr*100)+'%)':''):'');
@@ -291,7 +298,7 @@ $('#mstop').onclick=()=>{$('#pkgact').style.display='none';clearInterval(mon.t);
 function tchk(){const m=s=>{const [h,mi]=($(s).value||'0:0').split(':');return h*60+ +mi};const f=[];
  if($('#t1').value==='msg')f.push('작업지시가 전산 작업지시서 없이 전화·문자로 내려왔습니다 — 위험 판정과 TBM이 시작될 고리가 없습니다.');
  if(m('#t3')>m('#t2'))f.push('TBM 기록이 작업 시작보다 '+(m('#t3')-m('#t2'))+'분 늦게 작성됐습니다 — 작업 전 회의가 아니라 사후 기록입니다.');
- if(m('#t4')-m('#t2')>30)f.push('감독자 서명 시각이 작업 시작보다 '+(m('#t4')-m('#t2'))+'분 늦습니다 — 작업 전 확인이 아니라 사후 서명입니다.');
+ if(m('#t4')-m('#t2')>30)f.push('감독자 서명 시각이 작업 시작보다 '+(m('#t4')-m('#t2'))+'분 늦습니다 — 작업 시작보다 늦은 서명입니다.');
  if(+$('#t5').value<2)f.push('TBM 참석 1명 — 회의가 성립하지 않습니다. 판정이 「단독 수행 불가」이면 작업지시서 잠금 대상.');
  if($('#t6').value==='0')f.push('감독의 현장 확인 사진이 없습니다 — 서명만 있고 현장 확인 근거가 없습니다.');
  $('#flags').innerHTML=f.length?f.map(t=>`<li>${esc(t)}</li>`).join(''):'<li class="okk">형식화 신호 없음</li>'}
