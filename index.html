@@ -52,7 +52,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </style>
 <header class="band top">
  <div class="wrap">
-  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v4 (2026-12-06)</p>
+  <p class="small" style="color:var(--yel);margin:0 0 6px">안전지원 AI · 한전KPS AI 활용 아이디어 공모 시제품 v5 (2026-12-06)</p>
   <h1>곁AI — 정비작업자를 혼자 두지 않는 AI</h1>
   <p class="lede">작업지시 한 줄을 넣으면, 고용노동부가 공개한 중대재해 사례 6,032건(고위험요인 SIF 아카이브)에서 닮은 사례를 찾고, 법령·감독 기준과 함께 「이 작업은 두 번째 사람이 있어야 하는가」를 판정합니다. 그 사람이 맡을 역할과 작업 전 확인 항목도 내놓습니다.</p>
   <div class="grid">
@@ -201,7 +201,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;borde
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let C=[],IDX=null,NORM=null,SITES=[];
+let C=[],IDX=null,NORM=null,SITES=[],TR={};
 const PRE=[
  ['선반 가공(1인)','공작실에서 범용 선반으로 펌프 축 슬리브 외경 가공, 회전하는 가공물 표면 다듬기, 작업자 1명','가공설비 등 사용 작업','선반',1],
  ['컨베이어 풀리 점검','석탄 이송 컨베이어 헤드 풀리 이물질 제거 및 벨트 점검','비정형 작업(이물질 제거·청소)','컨베이어',2],
@@ -221,29 +221,30 @@ function gauge(p){const a=Math.PI*(1+p),r=58,cx=75,cy=88;const x=cx+r*Math.cos(a
  $('#gauge').innerHTML=`<path d="M17 88 A58 58 0 0 1 133 88" fill="none" stroke="#24405c" stroke-width="14" stroke-linecap="round"/><path d="M17 88 A58 58 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round"/><text x="75" y="84" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">${Math.round(p*100)}</text><text x="75" y="106" text-anchor="middle" font-size="12" fill="#a9b6c2">2인 필요도</text>`}
 const ROLE_TBM={'비상정지·전원차단 확인':'두 번째 사람이 비상정지 스위치 앞에 서고, 전원 차단·잠금(LOTO) 표지를 직접 확인한 뒤 작업 시작','가동 통제(타인 가동 방지)':'기동장치 잠금과 「정비 중」 표지, 운전원에게 가동 금지 통보 — 감시자가 해제 전까지 열쇠 보관(기준규칙 제92조②)','방호장치 확인':'덮개·울·연동장치가 붙은 상태인지 두 사람이 함께 확인, 해제가 필요하면 대체 방호 후 진행','밀폐공간 감시·구조':'산소·유해가스 측정값 기록, 외부 감시인 상주와 출입 인원 점검(기준규칙 제619조·제621조), 구조 장비 비치','감전 구조':'정전·검전·접지 확인을 두 사람이 교차 확인, 절연 구조봉 비치','하강·낙하 방지 확인':'인양·들어올린 설비에 안전블록·지지대 설치를 감시자가 확인','말림·협착 시 비상정지(혼자 정지 불가)':'회전부 가까이에 비상정지 담당자 상주, 장갑·소매 말림 점검 후 가동'};
 const RULES=[
- ['밀폐공간',/밀폐|맨홀|내부 ?진입|내부에 진입|노내|수실|흡수탑|탱크 내부|덕트 내부|배관 내부|내부 ?도장|피트|저장조|저류조|산소결핍/,.8,'법령','밀폐공간 감시인 — 외부에서 상시 감시, 출입 인원 점검(기준규칙 제619조·제621조)','밀폐공간 질식·중독'],
+ ['밀폐공간',/밀폐|맨홀|내부(에|로)? ?.{0,10}(진입|들어)|안으로 들어|노내|수실|흡수탑|탱크 내부|덕트 내부|배관 내부|내부 ?도장|피트|저장조|저류조|산소결핍|전력구|공동구|집진기 내부|사일로/,.8,'법령','밀폐공간 감시인 — 외부에서 상시 감시, 출입 인원 점검(기준규칙 제619조·제621조)','밀폐공간 질식·중독'],
  ['가스·위험물',/수소|가스 ?치환|가스 ?방출|퍼지|황화수소|독성가스|폭발 ?위험|인화성/,.6,'감독 기준','가스 농도 감시와 구조 대기 — 측정값 기록, 환기 확인','가스 누출·질식·폭발'],
  ['감전',/kV|충전부|활선|차단기|단자함|배전반|변압기|절연저항|수배전/,.5,'감독 기준','정전·검전·접지 교차확인과 감전 구조 대기','감전'],
- ['회전·협착',/(범용|CNC|공작|가공|연마|절삭).{0,12}선반|선반.{0,12}(가공|연마|절삭|작업)|회전하는|회전체|회전부|컨베이어|풀리|롤러|혼합기|교반기|분쇄기|파쇄기|드릴링|밀링|연삭기|스크류|구동부|커플링|터닝기어/,.5,'감독 기준','회전·협착 설비 비상정지 담당 — 비상정지 위치에서 대기','회전·협착 설비 말림·끼임'],
+ ['회전·협착',/(범용|CNC|공작|가공|연마|절삭).{0,12}선반|선반.{0,12}(가공|연마|절삭|작업)|회전하는|회전체|회전부|컨베이어|풀리|롤러|혼합기|교반기|분쇄기|파쇄기|드릴링|밀링|연삭기|스크류|구동부|커플링|터닝기어|호퍼.{0,8}(막힘|뚫)|슈트.{0,8}막힘/,.5,'감독 기준','회전·협착 설비 비상정지 담당 — 비상정지 위치에서 대기','회전·협착 설비 말림·끼임'],
  ['정지·잠금',/(분해|교체|정비|수리|청소|주입|조정|해체|이물질|세정|점검).{0,30}(펌프|송풍기|팬|전동기|모터|압축기|터빈|컨베이어|감속기|기어|씰|베어링|패킹|그리스|벨트|임펠러|교반기)|(펌프|송풍기|팬|전동기|모터|압축기|터빈|컨베이어|감속기|기어|씰|베어링|패킹|임펠러|교반기).{0,30}(분해|교체|정비|수리|청소|주입|조정|해체|이물질|세정|점검)|운전 ?중/,.5,'법령','정지·잠금 교차확인 — 운전 정지, 기동장치 잠금·표지를 두 사람이 확인(기준규칙 제92조)','설비 미정지·불시 가동 끼임'],
  ['잔압·고온 유체',/잔압|계통 ?격리|주증기|고압 ?증기|압력 ?배출|고온 ?유체|스팀/,.5,'감독 기준','계통 격리·잔압 배출 교차확인 — 격리 표지와 밸브 잠금을 두 사람이 확인','잔압·고온 유체 분출'],
+ ['하강·깔림',/잭으로|들어 ?올린|받쳐 ?놓은|케이싱 ?밑|하부로 들어|밑으로 들어|아래로 들어/,.5,'감독 기준','들어올린 설비의 안전블록·지지대 교차확인과 구조 대기','들어올린 설비 하강·깔림'],
  ['인양',/크레인|인양|호이스트|줄걸이|체인블록|중량물/,.5,'법령·지침','신호수·유도자 — 인양 경로 통제와 신호','인양물 낙하·충돌'],
- ['추락',/고소|비계|사다리|지붕|철탑|달비계|작업발판|지상 ?\d+ ?m|높이 ?\d+ ?m/,.5,'지침','추락 시 구조 요청과 사다리·발판 지지, 안전대 체결 교차확인','추락'],
- ['화기',/용접|용단|가스절단|화기 ?작업/,.5,'법령','화재감시자 — 가연물 인근 등 제241조의2 해당 여부 확인 후 배치','용접·용단 불티 화재'],
+ ['추락',/고소|비계|사다리|지붕|철탑|달비계|작업발판|꼭대기|옥상 ?난간|상부 ?데크|지상 ?\d+ ?m|높이 ?\d+ ?m/,.5,'지침','추락 시 구조 요청과 사다리·발판 지지, 안전대 체결 교차확인','추락'],
+ ['화기',/용접|용단|가스절단|화기 ?작업|그라인더.{0,8}절단|절단.{0,8}그라인더|불티/,.5,'법령','화재감시자 — 가연물 인근 등 제241조의2 해당 여부 확인 후 배치','용접·용단 불티 화재'],
 ];
 const NEG=/회전하지 않|정지된 (팬|설비)|설비 조작 없|접촉 없|육안 ?점검|명판 촬영/;
-const OFFICE=/사무실|사무동 복도|문서|보고서|결재|도면 검토|재고 기록|명판 촬영|기록 순회|지시값 확인/;
+const OFFICE=/사무실|사무동 복도|문서|보고서|결재|도면 검토|재고|대장|기록지|서류|검사증|명판|사진|입고 ?검수|수량|수거|기록 순회|지시값 확인/;
 function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.trim();
  if(!(qv||ov)){gauge(0);const v0=$('#vtag');v0.textContent='판정 대기';v0.style.background='#31506e';v0.style.color='#fff';$('#vline').textContent='작업 내용을 입력하세요';$('#vsub').textContent='';$('#role').textContent='';$('#lock').style.display='none';$('#tbm').innerHTML='';$('#cases').innerHTML='';return}
  const sit=$('#sit').value;const text=(sit==='auto'?'':sit+' ')+ov+' '+qv;const top=search(text,30);let ws=0,wy=0;const rc={};
  for(const [i,s] of top){ws+=s;wy+=s*C[i][7];if(C[i][6])rc[C[i][6]]=(rc[C[i][6]]||0)+s}
- let p0=ws?wy/ws:0;let ppl=Math.max(1,Math.round(+$('#ppl').value||1));$('#ppl').value=ppl;
+ let p0=ws?wy/ws:0;let typ='';if(sit!=='auto'){typ=sit}else{const tw={};let tt=0;for(const [i,s] of top.slice(0,10)){tw[C[i][1]]=(tw[C[i][1]]||0)+s;tt+=s}const b=Object.entries(tw).sort((a,b)=>b[1]-a[1])[0];if(b&&b[1]/tt>=.4)typ=b[0]}const tr=TR[typ]||0;let ppl=Math.max(1,Math.round(+$('#ppl').value||1));$('#ppl').value=ppl;
  const hay=ov+' '+qv;const neg=NEG.test(hay);
- const MAINT=/분해|교체|정비|수리|청소|주입|조정|해체|세정|용접|용단|가공|인양|진입|측정|도장|치환/;const off=OFFICE.test(hay)&&!MAINT.test(hay);let fired=off?[]:RULES.filter(r=>r[1].test(hay)&&!(neg&&(r[0]==='회전·협착'||r[0]==='정지·잠금')));
- if(off)p0=Math.min(p0,.2);
+ const MAINT=/분해|교체|정비|수리|청소|주입|조정|해체|세정|용접 ?작업|용단|가공|인양 ?작업|진입|절연 ?측정|도장|치환|들어감|절단/;const off=OFFICE.test(hay)&&!MAINT.test(hay);let fired=off?[]:RULES.filter(r=>r[1].test(hay)&&!(neg&&(r[0]==='회전·협착'||r[0]==='정지·잠금')));
+ if(off)p0=Math.min(p0,.2);else if(tr>=.5)p0=Math.max(p0,tr);
  const floor=fired.reduce((m,r)=>Math.max(m,r[2]),0);const p=Math.max(p0,floor);gauge(p);
- $('#vsub').textContent=fired.length?'사례 비율 '+Math.round(p0*100)+' · 적용 기준: '+fired.map(r=>r[0]+'('+r[3]+')').join(', '):'닮은 중대재해 사례 30건 중 설비 미정지·타인 가동·감시 부재 등 교차확인 유형의 가중 비율 '+Math.round(p0*100);
- const [tag,bg,fg,line]=p>=.5?['단독 수행 불가','#e2483b','#fff','두 번째 사람 없이 시작하지 않습니다']:p>=.3?['조건부 단독','#ffcc1a','#0d1b2a','짝 작업 또는 5분 간격 확인']:['2인 지정 근거 없음','#2f8f5b','#fff','끼임·감전·질식·추락 유형의 근거 없음 — 15분 간격 확인'];
+ $('#vsub').textContent=(fired.length?'사례 층 '+Math.round(p0*100)+' · 적용 기준: '+fired.map(r=>r[0]+'('+r[3]+')').join(', '):'닮은 중대재해 사례의 교차확인 유형 비율 '+Math.round(p0*100))+(typ&&!off?' · 작업 유형 '+(sit==='auto'?'추정':'선택')+': '+typ+(tr?' ('+Math.round(tr*100)+'%)':''):'');
+ const [tag,bg,fg,line]=p>=.5?['단독 수행 불가','#e2483b','#fff','두 번째 사람 없이 시작하지 않습니다']:p>=.3?['조건부 단독','#ffcc1a','#0d1b2a','짝 작업 또는 5분 간격 확인']:['사례 근거 낮음','#2f8f5b','#fff','관리감독자 판단으로 진행 — 15분 간격 확인'];
  const vt=$('#vtag');vt.textContent=tag;vt.style.background=bg;vt.style.color=fg;$('#vline').textContent=line;
  const roles=Object.entries(rc).sort((a,b)=>b[1]-a[1]);
  const roleTxt=fired.length?fired.map(r=>r[4].split(' — ')[0]).slice(0,2).join(' · '):(roles[0]?roles[0][0]:'');
@@ -253,7 +254,7 @@ function run(){if(!IDX)return;const qv=$('#q').value.trim(),ov=$('#obj').value.t
  const fx=[];for(const [i] of top.slice(0,6)){for(const l of String(C[i][5]).split(/\n|▶/)){const t=l.trim();if(t.length>8&&!fx.includes(t))fx.push(t)}}
  $('#tbm').innerHTML=(p<.3&&!fired.length?[]:items.slice(0,3)).concat(fx.slice(0,3)).map(t=>`<li>${esc(t)}</li>`).join('')||'<li>닮은 사례 대책 없음</li>';
  $('#cases').innerHTML=top.slice(0,6).map(([i,s])=>{const c=C[i];return `<article class="case"><span class="sim">유사도 ${(s*100).toFixed(0)}</span><div class="meta">${esc(c[0]==='제'?'제조업 등':'건설업')} · ${esc(c[8])} · ${esc(c[1])} · 기인물 ${esc(c[2])}</div>${c[7]?'<span class="flag">교차확인 유형 · '+esc(c[6])+'</span>':''}<p style="margin:8px 0 0">${esc(c[3])}</p><div class="fx"><b>유발요인</b> ${esc(c[4])}\n<b>감소대책</b> ${esc(c[5])}</div></article>`}).join('');
- mon.interval=p>=.3?5:15;$('#intv').textContent=p>=.5?'「단독 수행 불가」 — 짝 작업자 배치 후에도 5분 간격 확인':p>=.3?'조건부 단독 — 5분 간격 확인':'2인 지정 근거 없음 — 15분 간격 확인';
+ mon.interval=p>=.3?5:15;$('#intv').textContent=p>=.5?'「단독 수행 불가」 — 짝 작업자 배치 후에도 5분 간격 확인':p>=.3?'조건부 단독 — 5분 간격 확인':'사례 근거 낮음 — 15분 간격 확인';
  mon.ctx={task:qv,obj:ov,risk:fired[0]?fired[0][5]:(p0>=.3&&roles[0]?roles[0][0]:''),p,ppl,site:$('#site').value}}
 $('#f').onsubmit=e=>{e.preventDefault();run()};
 /* 감시 시연 */
@@ -286,7 +287,7 @@ fetch('sites.json').then(r=>r.json()).then(s=>{SITES=s;$('#site').innerHTML='<op
  $('#sites').innerHTML=s.slice(0,10).map(x=>`<tr><td>${esc(x['사업소'])}</td><td class="n">${esc(x['인원'])}</td><td class="n">${esc(x['호기'])}</td><td class="n">${esc(x['호기per100'])}</td></tr>`).join('')}).catch(()=>{});
 fetch('cases.json').then(async r=>{const tot=4536124;const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#status').textContent='사례 자료 '+Math.min(99,Math.round(got/tot*100))+'% 받는 중…'}
  const blob=new Blob(ch);return JSON.parse(await blob.text())}).then(j=>{C=j.cases;const sits=[...new Set(C.filter(c=>c[0]==='제').map(c=>c[1]))].sort();$('#sit').innerHTML='<option value="auto">자동(문장에서 추정)</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');$('#sit').value='auto';
- build();$('#status').textContent='중대재해 사례 '+C.length.toLocaleString()+'건 준비됨';run()}).catch(e=>{$('#status').textContent='사례 자료를 불러오지 못했습니다: '+e.message});
+ TR={};{const g={};for(const c of C){if(c[0]!=='제')continue;(g[c[1]]=g[c[1]]||[0,0])[0]+=c[7];g[c[1]][1]++}for(const k in g)if(g[k][1]>=10)TR[k]=g[k][0]/g[k][1]}build();$('#status').textContent='중대재해 사례 '+C.length.toLocaleString()+'건 준비됨';run()}).catch(e=>{$('#status').textContent='사례 자료를 불러오지 못했습니다: '+e.message});
 }
 </script>
 </body>
