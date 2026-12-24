@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-24 17:56",
-"base": "20261224 1700",
+"updated": "2026-12-25 02:48",
+"base": "20261225 0200",
 "source": "기상청 단기예보 조회서비스(공공데이터포털 15084084)",
 "window": "앞으로 24시간 최고·체감, 다음 아침 최저(TMN)",
 "sites": {
@@ -8,60 +8,60 @@
 "area": "경기도 고양시일산동구",
 "nx": 56,
 "ny": 129,
-"tmx": 3.0,
+"tmx": 2.0,
 "tmn": 0.0,
 "tmn_date": "20261225",
-"feels_max": 4.4,
+"feels_max": 2.8,
 "alerts": []
 },
 "부산사업소": {
 "area": "부산광역시 사하구",
 "nx": 96,
 "ny": 74,
-"tmx": 9.0,
+"tmx": 8.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 10.3,
+"feels_max": 9.5,
 "alerts": []
 },
 "안양사업소": {
 "area": "경기도 안양시동안구",
 "nx": 59,
 "ny": 123,
-"tmx": 3.0,
+"tmx": 2.0,
 "tmn": -1.0,
 "tmn_date": "20261225",
-"feels_max": 4.6,
+"feels_max": 2.8,
 "alerts": []
 },
 "분당사업소": {
 "area": "경기도 성남시분당구",
 "nx": 62,
 "ny": 123,
-"tmx": 4.0,
+"tmx": 3.0,
 "tmn": 0.0,
 "tmn_date": "20261225",
-"feels_max": 5.3,
+"feels_max": 3.6,
 "alerts": []
 },
 "남제주사업소": {
 "area": "제주특별자치도 서귀포시 안덕면",
 "nx": 49,
 "ny": 32,
-"tmx": 12.0,
+"tmx": 11.0,
 "tmn": 8.0,
 "tmn_date": "20261225",
-"feels_max": 14.4,
+"feels_max": 13.3,
 "alerts": []
 },
 "서울사업소": {
 "area": "서울특별시 마포구",
 "nx": 59,
 "ny": 127,
-"tmx": 3.0,
+"tmx": 2.0,
 "tmn": 0.0,
 "tmn_date": "20261225",
-"feels_max": 4.6,
+"feels_max": 2.7,
 "alerts": []
 },
 "울산사업소": {
@@ -71,57 +71,57 @@
 "tmx": 9.0,
 "tmn": 5.0,
 "tmn_date": "20261225",
-"feels_max": 9.5,
+"feels_max": 9.3,
 "alerts": []
 },
 "군산사업소": {
 "area": "전북특별자치도 군산시",
 "nx": 56,
 "ny": 92,
-"tmx": 6.0,
+"tmx": 4.0,
 "tmn": 2.0,
 "tmn_date": "20261225",
-"feels_max": 7.8,
+"feels_max": 5.8,
 "alerts": []
 },
 "제주사업소": {
 "area": "제주특별자치도 제주시",
 "nx": 53,
 "ny": 38,
-"tmx": 12.0,
+"tmx": 11.0,
 "tmn": 7.0,
 "tmn_date": "20261225",
-"feels_max": 14.4,
+"feels_max": 13.3,
 "alerts": []
 },
 "하동사업처": {
 "area": "경상남도 하동군 금성면",
 "nx": 75,
 "ny": 70,
-"tmx": 10.0,
+"tmx": 8.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 11.5,
+"feels_max": 9.3,
 "alerts": []
 },
 "김포사업소": {
 "area": "경기도 김포시",
 "nx": 55,
 "ny": 128,
-"tmx": 3.0,
+"tmx": 2.0,
 "tmn": 0.0,
 "tmn_date": "20261225",
-"feels_max": 4.4,
+"feels_max": 2.8,
 "alerts": []
 },
 "영흥사업처": {
 "area": "인천광역시 옹진군 영흥면",
 "nx": 51,
 "ny": 120,
-"tmx": 4.0,
+"tmx": 3.0,
 "tmn": 1.0,
 "tmn_date": "20261225",
-"feels_max": 5.3,
+"feels_max": 4.2,
 "alerts": []
 },
 "태안사업처": {
@@ -131,7 +131,7 @@
 "tmx": 3.0,
 "tmn": 1.0,
 "tmn_date": "20261225",
-"feels_max": 4.8,
+"feels_max": 4.4,
 "alerts": []
 },
 "안동사업소": {
@@ -148,20 +148,20 @@
 "area": "세종특별자치시 세종특별자치시",
 "nx": 66,
 "ny": 103,
-"tmx": 5.0,
+"tmx": 4.0,
 "tmn": 1.0,
 "tmn_date": "20261225",
-"feels_max": 6.8,
+"feels_max": 5.0,
 "alerts": []
 },
 "신보령사업소": {
 "area": "충청남도 보령시 주교면",
 "nx": 53,
 "ny": 101,
-"tmx": 5.0,
+"tmx": 4.0,
 "tmn": 2.0,
 "tmn_date": "20261225",
-"feels_max": 6.6,
+"feels_max": 5.1,
 "alerts": []
 },
 "삼척사업소": {
@@ -181,17 +181,17 @@
 "tmx": 3.0,
 "tmn": 2.0,
 "tmn_date": "20261225",
-"feels_max": 5.0,
+"feels_max": 4.6,
 "alerts": []
 },
 "삼천포사업처": {
 "area": "경상남도 고성군 하이면",
 "nx": 81,
 "ny": 70,
-"tmx": 9.0,
+"tmx": 8.0,
 "tmn": 5.0,
 "tmn_date": "20261225",
-"feels_max": 10.5,
+"feels_max": 8.5,
 "alerts": []
 },
 "당진사업처": {
@@ -201,17 +201,17 @@
 "tmx": 3.0,
 "tmn": 1.0,
 "tmn_date": "20261225",
-"feels_max": 4.8,
+"feels_max": 4.2,
 "alerts": []
 },
 "보령사업처": {
 "area": "충청남도 보령시 주교면",
 "nx": 53,
 "ny": 101,
-"tmx": 5.0,
+"tmx": 4.0,
 "tmn": 2.0,
 "tmn_date": "20261225",
-"feels_max": 6.6,
+"feels_max": 5.1,
 "alerts": []
 },
 "동해사업소": {
@@ -231,7 +231,7 @@
 "tmx": 9.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 11.0,
+"feels_max": 10.3,
 "alerts": []
 },
 "새울1사업처": {
@@ -241,7 +241,7 @@
 "tmx": 9.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 11.0,
+"feels_max": 10.3,
 "alerts": []
 },
 "한울3사업소": {
@@ -291,7 +291,7 @@
 "tmx": 8.0,
 "tmn": 4.0,
 "tmn_date": "20261225",
-"feels_max": 10.0,
+"feels_max": 9.3,
 "alerts": []
 },
 "월성1사업소": {
@@ -301,7 +301,7 @@
 "tmx": 8.0,
 "tmn": 4.0,
 "tmn_date": "20261225",
-"feels_max": 10.0,
+"feels_max": 9.3,
 "alerts": []
 },
 "월성2사업처": {
@@ -311,7 +311,7 @@
 "tmx": 8.0,
 "tmn": 4.0,
 "tmn_date": "20261225",
-"feels_max": 10.0,
+"feels_max": 9.3,
 "alerts": []
 },
 "고리3사업소": {
@@ -321,7 +321,7 @@
 "tmx": 9.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 10.8,
+"feels_max": 10.3,
 "alerts": []
 },
 "고리2사업처": {
@@ -331,7 +331,7 @@
 "tmx": 9.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 10.8,
+"feels_max": 10.3,
 "alerts": []
 },
 "고리1사업소": {
@@ -341,77 +341,77 @@
 "tmx": 9.0,
 "tmn": 6.0,
 "tmn_date": "20261225",
-"feels_max": 10.8,
+"feels_max": 10.3,
 "alerts": []
 },
 "신서천사업소": {
 "area": "충청남도 서천군 서면",
 "nx": 53,
 "ny": 96,
-"tmx": 6.0,
+"tmx": 4.0,
 "tmn": 3.0,
 "tmn_date": "20261225",
-"feels_max": 7.5,
+"feels_max": 5.3,
 "alerts": []
 },
 "서인천사업처": {
 "area": "인천광역시 서해구",
 "nx": 55,
 "ny": 126,
-"tmx": 3.0,
+"tmx": 2.0,
 "tmn": -1.0,
 "tmn_date": "20261225",
-"feels_max": 4.6,
+"feels_max": 2.8,
 "alerts": []
 },
 "인천사업소": {
 "area": "인천광역시 서해구",
 "nx": 55,
 "ny": 126,
-"tmx": 3.0,
+"tmx": 2.0,
 "tmn": -1.0,
 "tmn_date": "20261225",
-"feels_max": 4.6,
+"feels_max": 2.8,
 "alerts": []
 },
 "여수사업처": {
 "area": "전남광주통합특별시 여수시",
 "nx": 73,
 "ny": 66,
-"tmx": 9.0,
+"tmx": 7.0,
 "tmn": 5.0,
 "tmn_date": "20261225",
-"feels_max": 10.5,
+"feels_max": 9.5,
 "alerts": []
 },
 "한빛1사업처": {
 "area": "전남광주통합특별시 영광군 홍농읍",
 "nx": 51,
 "ny": 79,
-"tmx": 7.0,
+"tmx": 6.0,
 "tmn": 5.0,
 "tmn_date": "20261225",
-"feels_max": 8.8,
+"feels_max": 7.3,
 "alerts": []
 },
 "한빛2사업소": {
 "area": "전남광주통합특별시 영광군 홍농읍",
 "nx": 51,
 "ny": 79,
-"tmx": 7.0,
+"tmx": 6.0,
 "tmn": 5.0,
 "tmn_date": "20261225",
-"feels_max": 8.8,
+"feels_max": 7.3,
 "alerts": []
 },
 "한빛3사업처": {
 "area": "전남광주통합특별시 영광군 홍농읍",
 "nx": 51,
 "ny": 79,
-"tmx": 7.0,
+"tmx": 6.0,
 "tmn": 5.0,
 "tmn_date": "20261225",
-"feels_max": 8.8,
+"feels_max": 7.3,
 "alerts": []
 }
 },
